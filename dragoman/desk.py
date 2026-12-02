@@ -84,7 +84,7 @@ def _opt_str(payload, key, *, max_len=256):
 class DeskState:
     def __init__(self, *, project, tc_dir, tools_dir, landrun, work_dir, prepared_map,
                  ordered_modules, st, client_obj, reformalizer, origin_secret,
-                 comparator_dir=None, expected_package=None, max_active_per_ip=2,
+                 comparator_dir=None, expected_package=None, max_active_per_ip=4,
                  max_attempts_per_module=3, strike_limit=3, cooldown_seconds=86400,
                  lease_ttl_seconds=3600, max_queue=32, min_account_bytes=500,
                  max_account_bytes=131072):
@@ -449,6 +449,35 @@ class DeskState:
                 )
                 if res["exit_code"] != 0:
                     raise RuntimeError("context harness build failed")
+
+            if self.comparator_dir and prep.get("anchor"):
+                with open(prep["targets_path"], encoding="utf-8") as f:
+                    tjson = json.load(f)
+                anchor_obj = next((t for t in tjson.get("targets", []) if t.get("name") == prep["anchor"]), None)
+                if anchor_obj and anchor_obj.get("kind") == "theorem":
+                    chal_olean = os.path.join(
+                        prep["harness_build_dir"], "lib", "lean", "RoundTrip", "Challenge", rel_id + ".olean"
+                    )
+                    if not os.path.exists(chal_olean):
+                        chal_root = os.path.join(self.work_dir, "harness-src")
+                        chal_path = os.path.join(chal_root, "RoundTrip", "Challenge", rel_id + ".lean")
+                        os.makedirs(os.path.dirname(chal_path), exist_ok=True)
+                        with open(os.path.join(self.project.root, prep["path"]), encoding="utf-8") as f:
+                            orig_src = f.read()
+                        all_decls = tjson.get("targets", []) + tjson.get("private", [])
+                        with open(chal_path, "w", encoding="utf-8") as f:
+                            f.write(inputs.challenge_text(orig_src, all_decls))
+                        cres = inputs.compile_harness_lean(
+                            self.project, self.tc_dir, prep["harness_build_dir"],
+                            chal_root,
+                            f"RoundTrip.Challenge.{mod}", chal_path, mod,
+                            landrun=self.landrun, work_dir=self.work_dir,
+                        )
+                        if cres["exit_code"] != 0:
+                            raise RuntimeError("challenge harness build failed")
+                    else:
+                        chal_path = os.path.join(self.work_dir, "harness-src", "RoundTrip", "Challenge", rel_id + ".lean")
+                    prep["challenge_lean_path"] = chal_path
 
             ref_prompt = self.tmpls["reformalize"].format(
                 LEAN_VERSION=self.project.lean_version,

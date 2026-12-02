@@ -538,6 +538,117 @@ class DeskWorkerTests(unittest.TestCase):
                 srv.shutdown()
                 srv.server_close()
 
+    def test_desk_jit_compiles_challenge_olean_for_theorem_anchor(self):
+        from unittest import mock
+        from dragoman import desk, store
+
+        with tempfile.TemporaryDirectory() as tmp:
+            st = store.Store(os.path.join(tmp, "store"))
+            proj_root = os.path.join(tmp, "proj")
+            os.makedirs(proj_root, exist_ok=True)
+            with open(os.path.join(proj_root, "ModA.lean"), "w", encoding="utf-8") as f:
+                f.write("theorem foo (a : Nat) : a = a := rfl\n")
+
+            in_dir = os.path.join(tmp, "inputs")
+            os.makedirs(in_dir, exist_ok=True)
+            with open(os.path.join(in_dir, "context.txt"), "w", encoding="utf-8") as f:
+                f.write("-- ctx\n")
+
+            tjson_path = os.path.join(tmp, "targets.json")
+            with open(tjson_path, "w", encoding="utf-8") as f:
+                json.dump({
+                    "targets": [{
+                        "name": "ModA.foo", "kind": "theorem", "compiled_kind": "theorem",
+                        "line": 1, "column": 0, "end_line": 1, "end_column": 36,
+                    }],
+                    "private": [],
+                }, f)
+
+            hbuild = os.path.join(tmp, "harness-build")
+            ctx_olean = os.path.join(hbuild, "lib", "lean", "RoundTrip", "Context", "ModA.olean")
+            os.makedirs(os.path.dirname(ctx_olean), exist_ok=True)
+            with open(ctx_olean, "wb") as f:
+                f.write(b"ok")
+
+            class DummyProj:
+                name = "riemann-hypothesis"
+                root = proj_root
+                commit = "40e56bab026552e089d7afcfeff08d2defb9c005"
+                lean_version = "v4.33.1"
+                mathlib_rev = "0df444a360ea"
+
+            class DummyClient:
+                cap = 2
+                models = {}
+                def totals(self):
+                    return (0, 0)
+                def call(self, model, msgs, call_path):
+                    return {"content": "```lean\ntheorem foo (a : Nat) : a = a := rfl\n```\n", "served_model": model}
+
+            prep = {
+                "ModA": {
+                    "item": "ModA",
+                    "module": "ModA",
+                    "path": "ModA.lean",
+                    "sha256": "a" * 64,
+                    "anchor": "ModA.foo",
+                    "targets_path": tjson_path,
+                    "inputs_dir": in_dir,
+                    "context_lean_path": os.path.join(tmp, "harness", "RoundTrip", "Context", "ModA.lean"),
+                    "challenge_lean_path": None,
+                    "harness_root": os.path.join(tmp, "harness"),
+                    "harness_build_dir": hbuild,
+                    "targets_count": 1,
+                }
+            }
+            dstate = desk.DeskState(
+                project=DummyProj(), tc_dir=tmp, tools_dir=tmp, landrun="/bin/true",
+                work_dir=os.path.join(tmp, "work"), prepared_map=prep, ordered_modules=["ModA"],
+                st=st, client_obj=DummyClient(), reformalizer="deepseek/deepseek-v4.1-flash-1017",
+                origin_secret="sec", comparator_dir=os.path.join(tmp, "comp"),
+            )
+
+            compiled_mods = []
+            def fake_compile(proj, tc, bdir, hroot, mod_name, src_path, orig_mod, **kw):
+                compiled_mods.append(mod_name)
+                rel = mod_name.replace(".", os.sep)
+                out_olean = os.path.join(bdir, "lib", "lean", rel + ".olean")
+                os.makedirs(os.path.dirname(out_olean), exist_ok=True)
+                with open(out_olean, "wb") as f:
+                    f.write(b"olean")
+                return {"exit_code": 0, "errors": [], "warnings": 0}
+
+            def fake_grade(proj, tc, tools, lr, wdir, pitem, cands, odir, **kw):
+                chal = os.path.join(pitem["harness_build_dir"], "lib", "lean", "RoundTrip", "Challenge", "ModA.olean")
+                self.assertTrue(os.path.exists(chal))
+                return ({
+                    "desk": {
+                        "admitted": True, "failure_code": None, "detail": None,
+                        "clean_compile": True, "errors": 0, "header_mismatch": False,
+                        "kernel_rejected": [], "comparator_strict": {"result": "pass"},
+                        "outcomes": {"correct": 1, "wrong": 0, "not_decided": 0},
+                        "statement_pass": True, "kernel_pass": True, "full_pass": True,
+                        "targets": [{
+                            "label": "D1", "name": "ModA.foo", "kind": "theorem",
+                            "outcome": "correct", "statement_pass": True, "kernel_pass": True,
+                            "full_pass": True, "axioms": [],
+                        }],
+                    }
+                }, {})
+
+            with mock.patch("dragoman.inputs.compile_harness_lean", side_effect=fake_compile), \
+                 mock.patch("dragoman.grade.grade_candidates", side_effect=fake_grade):
+                dstate.submissions["sid-1"] = {"status": "queued", "module": "ModA", "ip_hash": "ip1"}
+                dstate.process_one_job({
+                    "submission_id": "sid-1", "ip_hash": "ip1", "module": "ModA",
+                    "informalizer_model": "claude-sonnet-5-5", "contributor": "community",
+                    "agent_harness": "cli", "account_markdown": "# Setting\n\n`ModA.foo` holds.\n",
+                    "account_sha256": "b" * 64, "gate": {"admissible": True},
+                })
+                self.assertEqual(compiled_mods, ["RoundTrip.Challenge.ModA"])
+                self.assertEqual(dstate.submissions["sid-1"]["status"], "complete")
+                self.assertTrue(dstate.submissions["sid-1"]["verified"])
+
 
 if __name__ == "__main__":
     unittest.main()
