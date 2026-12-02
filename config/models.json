@@ -1,0 +1,130 @@
+{
+  "claude-fable-5-2": {
+    "api": "anthropic",
+    "key_env": "ANTHROPIC_API_KEY",
+    "max_input_tokens": 200000,
+    "max_output_tokens": 128000,
+    "effort": "high",
+    "input_usd_per_million": "8.00",
+    "output_usd_per_million": "40.00",
+    "cached_input_usd_per_million": "0.20"
+  },
+  "claude-opus-5-5": {
+    "api": "anthropic",
+    "key_env": "ANTHROPIC_API_KEY",
+    "max_input_tokens": 200000,
+    "max_output_tokens": 128000,
+    "effort": "high",
+    "input_usd_per_million": "4.00",
+    "output_usd_per_million": "20.00",
+    "cached_input_usd_per_million": "0.20"
+  },
+  "claude-opus-5-5-medium": {
+    "api": "anthropic",
+    "model": "claude-opus-5-5",
+    "key_env": "ANTHROPIC_API_KEY",
+    "max_input_tokens": 200000,
+    "max_output_tokens": 128000,
+    "effort": "medium",
+    "input_usd_per_million": "4.00",
+    "output_usd_per_million": "20.00",
+    "cached_input_usd_per_million": "0.20"
+  },
+  "claude-sonnet-5-5": {
+    "api": "anthropic",
+    "key_env": "ANTHROPIC_API_KEY",
+    "max_input_tokens": 200000,
+    "max_output_tokens": 128000,
+    "effort": "high",
+    "input_usd_per_million": "2.00",
+    "output_usd_per_million": "10.00",
+    "cached_input_usd_per_million": "0.10"
+  },
+  "claude-haiku-5-5": {
+    "api": "anthropic",
+    "key_env": "ANTHROPIC_API_KEY",
+    "max_input_tokens": 200000,
+    "max_output_tokens": 64000,
+    "effort": "high",
+    "input_usd_per_million": "0.10",
+    "output_usd_per_million": "0.50",
+    "cached_input_usd_per_million": "0.01"
+  },
+  "gpt-6.2-astra": {
+    "api": "openai",
+    "key_env": "OPENAI_API_KEY",
+    "max_input_tokens": 272000,
+    "max_output_tokens": 128000,
+    "reasoning_effort": "xhigh",
+    "input_usd_per_million": "8.00",
+    "output_usd_per_million": "40.00",
+    "cached_input_usd_per_million": "0.40"
+  },
+  "gpt-6.2-sol": {
+    "api": "openai",
+    "key_env": "OPENAI_API_KEY",
+    "max_input_tokens": 272000,
+    "max_output_tokens": 128000,
+    "reasoning_effort": "xhigh",
+    "input_usd_per_million": "2.00",
+    "output_usd_per_million": "10.00",
+    "cached_input_usd_per_million": "0.10"
+  },
+  "gemini-4-carbon": {
+    "api": "gemini",
+    "key_env": "GEMINI_API_KEY",
+    "max_input_tokens": 200000,
+    "max_output_tokens": 32768,
+    "thinking_level": "HIGH",
+    "input_usd_per_million": "4.00",
+    "output_usd_per_million": "20.00",
+    "cached_input_usd_per_million": "0.20"
+  },
+  "deepseek/deepseek-v4.1-flash-1017": {
+    "api": "openrouter",
+    "key_env": "OPENROUTER_API_KEY",
+    "max_input_tokens": 1048576,
+    "max_output_tokens": 128000,
+    "reasoning_effort": "xhigh",
+    "input_usd_per_million": "0.10",
+    "output_usd_per_million": "0.30",
+    "cached_input_usd_per_million": "0.05",
+    "providers": [
+      "deepseek",
+      "deepinfra/fp8"
+    ]
+  },
+  "local-leanstral": {
+    "api": "openai-compatible",
+    "endpoint": "http://127.0.0.1:18080/v1/chat/completions",
+    "model": "leanstral",
+    "key_env": "LOCAL_LLM_KEY",
+    "max_input_tokens": 131072,
+    "max_output_tokens": 65536,
+    "reasoning_effort": null,
+    "input_usd_per_million": "0.00",
+    "output_usd_per_million": "0.00"
+  },
+  "mistral-large-4": {
+    "api": "openai-compatible",
+    "endpoint": "https://api.mistral.ai/v1/chat/completions",
+    "key_env": "MISTRAL_API_KEY",
+    "max_input_tokens": 262144,
+    "max_output_tokens": 65536,
+    "reasoning_effort": "high",
+    "input_usd_per_million": "0.70",
+    "output_usd_per_million": "2.10",
+    "cached_input_usd_per_million": "0.07"
+  },
+  "mistral-small-2603": {
+    "api": "openai-compatible",
+    "endpoint": "https://api.mistral.ai/v1/chat/completions",
+    "key_env": "MISTRAL_API_KEY",
+    "max_input_tokens": 262144,
+    "max_output_tokens": 65536,
+    "reasoning_effort": "high",
+    "input_usd_per_million": "0.10",
+    "output_usd_per_million": "0.30",
+    "cached_input_usd_per_million": "0.01"
+  }
+}

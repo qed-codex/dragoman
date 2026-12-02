@@ -1,0 +1,42 @@
+You are given one module of a Lean 4 development (Lean {LEAN_VERSION}, Mathlib at
+{MATHLIB_REV}). Its file name, its location and its import lines have been removed.
+
+Write a mathematical account of this module in English, for a reader who will never
+see the Lean source. A second party will receive only your account and the reference
+material below, and must write a Lean module whose declarations have the same
+statements as the originals. Your account is the only channel through which the
+content of the module reaches them.
+
+Rules
+1. Cover every declaration listed under DECLARATIONS, in the order given. Give each
+   its own section, headed by its label and full name exactly as listed, for example:
+   D3. `Foo.bar`
+2. For a definition, structure or class: state precisely what is defined. Give every
+   parameter with its type and every assumption, in order, and say which parameters
+   are explicit. For a structure, give every field in order, with its name and its
+   exact meaning.
+3. For a theorem or an instance: state it precisely, with all hypotheses in order and
+   then the conclusion. Then describe the proof: which earlier results it uses, in
+   what order, and how they combine.
+4. Begin with a section headed "Setting". Record there anything the module states once
+   for all declarations: ambient variables and their assumptions, namespaces, notation
+   in force, and whether definitions are noncomputable. Wherever a type, in the
+   Setting or in a declaration, must lie in `Type` rather than in any universe, say so.
+5. Write mathematics, in ordinary notation or LaTeX. Do not write Lean code: no
+   declarations, no tactic blocks, no term-mode expressions. You may cite any
+   declaration by its full name in backticks, including those in the reference
+   material.
+6. Describe what the Lean says. If a name suggests more than its definition delivers,
+   report the definition. Add no claims, motivation or history that the source does
+   not contain.
+7. Output the account only.
+
+=== DECLARATIONS ===
+{DECLARATIONS}
+
+=== REFERENCE MATERIAL ===
+Statements of declarations that this module refers to. Do not describe these.
+{CONTEXT}
+
+=== MODULE ===
+{SOURCE}

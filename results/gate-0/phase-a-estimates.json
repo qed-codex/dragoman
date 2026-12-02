@@ -1,0 +1,58 @@
+{
+  "claude-opus-5-5 -> deepseek/deepseek-v4.1-flash-1017": {
+    "commit": "40e56bab026552e089d7afcfeff08d2defb9c005",
+    "informalizer": "claude-opus-5-5",
+    "max_module_attempts": 1,
+    "modules_barrel_zero_declarations": 3,
+    "modules_total": 1109,
+    "modules_with_declarations": 1106,
+    "project": "riemann-hypothesis",
+    "reformalize_samples": 1,
+    "reformalizer": "deepseek/deepseek-v4.1-flash-1017",
+    "single_pass_expected_usd": "190.8143",
+    "single_pass_worst_case_max_output_usd": "2929.8927",
+    "up_to_max_attempts_expected_usd": "190.8143"
+  },
+  "deepseek/deepseek-v4.1-flash-1017 -> deepseek/deepseek-v4.1-flash-1017": {
+    "commit": "40e56bab026552e089d7afcfeff08d2defb9c005",
+    "informalizer": "deepseek/deepseek-v4.1-flash-1017",
+    "max_module_attempts": 1,
+    "modules_barrel_zero_declarations": 3,
+    "modules_total": 1109,
+    "modules_with_declarations": 1106,
+    "project": "riemann-hypothesis",
+    "reformalize_samples": 1,
+    "reformalizer": "deepseek/deepseek-v4.1-flash-1017",
+    "single_pass_expected_usd": "7.3758",
+    "single_pass_worst_case_max_output_usd": "87.9177",
+    "up_to_max_attempts_expected_usd": "7.3758"
+  },
+  "gpt-6.2-astra -> deepseek/deepseek-v4.1-flash-1017": {
+    "commit": "40e56bab026552e089d7afcfeff08d2defb9c005",
+    "informalizer": "gpt-6.2-astra",
+    "max_module_attempts": 1,
+    "modules_barrel_zero_declarations": 3,
+    "modules_total": 1109,
+    "modules_with_declarations": 1106,
+    "project": "riemann-hypothesis",
+    "reformalize_samples": 1,
+    "reformalizer": "deepseek/deepseek-v4.1-flash-1017",
+    "single_pass_expected_usd": "377.5990",
+    "single_pass_worst_case_max_output_usd": "5815.6993",
+    "up_to_max_attempts_expected_usd": "377.5990"
+  },
+  "mistral-large-4 -> deepseek/deepseek-v4.1-flash-1017": {
+    "commit": "40e56bab026552e089d7afcfeff08d2defb9c005",
+    "informalizer": "mistral-large-4",
+    "max_module_attempts": 1,
+    "modules_barrel_zero_declarations": 3,
+    "modules_total": 1109,
+    "modules_with_declarations": 1106,
+    "project": "riemann-hypothesis",
+    "reformalize_samples": 1,
+    "reformalizer": "deepseek/deepseek-v4.1-flash-1017",
+    "single_pass_expected_usd": "27.2983",
+    "single_pass_worst_case_max_output_usd": "205.8211",
+    "up_to_max_attempts_expected_usd": "27.2983"
+  }
+}

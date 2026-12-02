@@ -1,0 +1,3 @@
+Your account was refused: {REASON}. Write the whole account again under the same
+rules, in English and mathematical notation, without copying Lean code from the
+module.

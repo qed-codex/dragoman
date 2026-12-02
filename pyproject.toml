@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dragoman"
+version = "0.1.0"
+description = "Lean-kernel-verified English accounts of Lean 4 projects."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+  {name = "dial481", email = "248182468+dial481@users.noreply.github.com"}
+]
+dependencies = [
+  "tiktoken>=0.7",
+]
+
+[project.scripts]
+dragoman = "dragoman.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["dragoman*"]
+
+[tool.setuptools.package-data]
+"dragoman" = ["lean/*.lean", "lean/Shim/*.lean", "lean/lakefile.toml", "lean/lean-toolchain", "comparator/*"]

@@ -1,0 +1,36 @@
+name = "roundtrip-tools"
+defaultTargets = ["listdecls", "rtelab", "rtcheck", "rtshim_lake", "rtshim_which", "rtshim_git"]
+
+[[require]]
+name = "lean4export"
+git = "https://github.com/leanprover/lean4export"
+rev = "15f6055e299ad5b89345e533cc2192f4cc00f659"
+
+[[lean_exe]]
+name = "listdecls"
+root = "ListDecls"
+supportInterpreter = true
+
+[[lean_exe]]
+name = "rtelab"
+root = "RtElab"
+supportInterpreter = true
+
+[[lean_exe]]
+name = "rtcheck"
+root = "RtCheck"
+supportInterpreter = true
+
+# Stand-ins for the `lake`, `which` and `git` that Comparator calls during the
+# grader's strict check; the grader copies them under those names.
+[[lean_exe]]
+name = "rtshim_lake"
+root = "Shim.Lake"
+
+[[lean_exe]]
+name = "rtshim_which"
+root = "Shim.Which"
+
+[[lean_exe]]
+name = "rtshim_git"
+root = "Shim.Git"

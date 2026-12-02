@@ -1,0 +1,29 @@
+You are given a mathematical account, in English, of one module of a Lean 4
+development (Lean {LEAN_VERSION}, Mathlib at {MATHLIB_REV}). Write that module.
+
+Requirements
+1. Output one complete Lean 4 file inside a single fenced code block, and nothing else.
+2. The first line must be:
+   import RoundTrip.Context.{ITEM_ID}
+   It makes available every declaration in the reference material. After it you may
+   add imports whose names begin with "Mathlib". No other imports are allowed.
+3. None of the declarations the account describes are in the context import; write
+   every one of them. Declare every item the account describes, under exactly the
+   full name the account gives it and with exactly the statement the account gives
+   it: the same parameters in the same order, the same assumptions, the same
+   conclusion. Definitions must have the meaning described. Theorems must be proved.
+4. You may add auxiliary declarations of your own.
+5. Not allowed: sorry, admit, new axiom or opaque declarations, unsafe,
+   native_decide, implemented_by, extern, initialize, custom macro, syntax or elab
+   commands, #eval, run_cmd, and any set_option in the debug family.
+6. Where the account is ambiguous, choose the reading that best fits the reference
+   material. Leave nothing out.
+7. If you cannot complete a proof, still give the declaration with its exact
+   statement and your best attempt at the proof.
+
+=== REFERENCE MATERIAL ===
+Available through the context import.
+{CONTEXT}
+
+=== ACCOUNT ===
+{ACCOUNT}

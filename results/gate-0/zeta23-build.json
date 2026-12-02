@@ -1,0 +1,33 @@
+{
+  "cgroup": "v2",
+  "cpu_seconds": 11745.5,
+  "cpu_system_seconds": 895.4,
+  "cpu_user_seconds": 10850.1,
+  "ended_unix": 1796123244.7,
+  "exit_code": 0,
+  "host": {
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "cpus": 4,
+    "disk_total_bytes": 123690532864,
+    "kernel": "7.0.0-1018-gcp",
+    "mem_total_kib": 32859700,
+    "os": "Linux-7.0.0-1018-gcp-x86_64-with-glibc2.39"
+  },
+  "lean_version": "Lean (version 4.33.0-rc2, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)",
+  "limit": null,
+  "modules_built": 316,
+  "peak_rss_kib": 8910464,
+  "project": "Zeta23",
+  "started_unix": 1796119219.4,
+  "status": "complete",
+  "targets": [
+    "Zeta23",
+    "Challenge",
+    "Solution"
+  ],
+  "toolchain": "leanprover/lean4:v4.33.0-rc2",
+  "upstream_commit": "db8472ee0fe3ebea21765160a6e3a04f5eaba4c5",
+  "upstream_repository": "https://github.com/anthropics/formal-math",
+  "upstream_subdir": "zeta23",
+  "wall_seconds": 4025.2
+}

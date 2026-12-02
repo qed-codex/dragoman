@@ -1,0 +1,87 @@
+{
+  "all_pass": true,
+  "archive_commit": "40e56bab026552e089d7afcfeff08d2defb9c005",
+  "archive_modules": 175187,
+  "grader_revision": "4193f440a716e6c6",
+  "items": {
+    "M02": {
+      "bench_acceptance_all_pass": true,
+      "deterministic_batch_vs_single": true,
+      "harness_builds_ok": true,
+      "identity_comparator_strict": null,
+      "inputs_byte_identical_to_bench": true,
+      "module": "Formalism.LocalRingCardinality.RhoDetPrimeEqMuTildeMulChiPow",
+      "mutants_passed": 9,
+      "mutants_tested": 9,
+      "pass": true,
+      "private": 0,
+      "targets": 27
+    },
+    "M03": {
+      "bench_acceptance_all_pass": true,
+      "deterministic_batch_vs_single": true,
+      "harness_builds_ok": true,
+      "identity_comparator_strict": null,
+      "inputs_byte_identical_to_bench": true,
+      "module": "Formalism.SatakeDualWeyl.Statement",
+      "mutants_passed": 9,
+      "mutants_tested": 9,
+      "pass": true,
+      "private": 0,
+      "targets": 113
+    },
+    "M06": {
+      "bench_acceptance_all_pass": true,
+      "deterministic_batch_vs_single": true,
+      "harness_builds_ok": true,
+      "identity_comparator_strict": null,
+      "inputs_byte_identical_to_bench": true,
+      "module": "Formalism.RealPlaceAnalysis.StatementE",
+      "mutants_passed": 8,
+      "mutants_tested": 8,
+      "pass": true,
+      "private": 0,
+      "targets": 9
+    },
+    "M07": {
+      "bench_acceptance_all_pass": true,
+      "deterministic_batch_vs_single": true,
+      "harness_builds_ok": true,
+      "identity_comparator_strict": "pass",
+      "inputs_byte_identical_to_bench": true,
+      "module": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.ToroidalCompactification.BCTools",
+      "mutants_passed": 11,
+      "mutants_tested": 11,
+      "pass": true,
+      "private": 6,
+      "targets": 18
+    },
+    "M09": {
+      "bench_acceptance_all_pass": true,
+      "deterministic_batch_vs_single": true,
+      "harness_builds_ok": true,
+      "identity_comparator_strict": "pass",
+      "inputs_byte_identical_to_bench": true,
+      "module": "Development.AbelianVarietyTheory.Definitions.Divisors.T2SpaceGeneralLinearGroup",
+      "mutants_passed": 7,
+      "mutants_tested": 7,
+      "pass": true,
+      "private": 0,
+      "targets": 22
+    },
+    "M10": {
+      "bench_acceptance_all_pass": true,
+      "deterministic_batch_vs_single": true,
+      "harness_builds_ok": true,
+      "identity_comparator_strict": null,
+      "inputs_byte_identical_to_bench": true,
+      "module": "Development.AutomorphicArithmetic.Foundations.LocalLanglands.IsRecTOfIsRec",
+      "mutants_passed": 8,
+      "mutants_tested": 8,
+      "pass": true,
+      "private": 0,
+      "targets": 11
+    }
+  },
+  "phase_a_closure_modules": 1116
+}

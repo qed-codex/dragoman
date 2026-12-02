@@ -1,0 +1,146 @@
+diff --git a/Main.lean b/Main.lean
+index 37063f8..526c5d4 100644
+--- a/Main.lean
++++ b/Main.lean
+@@ -201,7 +201,15 @@ def runKernel (solution : Export.ExportedEnv) : M (Option String) := do
+   -- multiple times leads to errors.
+   constMap := constMap.erase `Quot.mk |>.erase `Quot.lift |>.erase `Quot.ind
+   try
+-    discard <| env.replay constMap
++    let env' ← env.replay constMap
++    -- Port of upstream 41a0907 (issue 71) to Lean v4.33: the quotient
++    -- constants the solution supplies must equal the ones the kernel adds.
++    for q in [`Quot, `Quot.mk, `Quot.lift, `Quot.ind] do
++      if let some info := solution.constMap[q]? then
++        let some info' := env'.toKernelEnv.find? q
++          | throw <| .userError s!"Could not find quotient constant in final kernel env: {q}"
++        if info != info' then
++          throw <| .userError s!"Quotient constant mismatch on: {q}"
+     IO.println "Lean default kernel accepts the solution"
+     return none
+   catch e =>
+@@ -233,6 +241,16 @@ def primitiveTargets : M (Array Lean.Name) := do
+     ``Char.ofNat,
+     ``List,
+     ``eagerReduce,
++    -- Port of upstream 2312244 to Lean v4.33: more constants with special
++    -- meaning are compared between challenge and solution.
++    ``Nat,
++    ``String,
++    ``String.mk,
++    ``Char,
++    ``optParam,
++    ``autoParam,
++    ``semiOutParam,
++    ``outParam
+   ]
+ 
+ def builtinTargets : M (Array Lean.Name) := do
+diff --git a/tests/projects/quot_mismatch/Challenge.lean b/tests/projects/quot_mismatch/Challenge.lean
+new file mode 100644
+index 0000000..10e0e30
+--- /dev/null
++++ b/tests/projects/quot_mismatch/Challenge.lean
+@@ -0,0 +1,37 @@
++prelude
++
++inductive True : Prop where
++  | intro : True
++
++-- comparator's `primitiveTargets` must exist in both modules or lean4export aborts.
++def Nat.add        (_ _ : True) : True := True.intro
++def Nat.sub        (_ _ : True) : True := True.intro
++def Nat.mul        (_ _ : True) : True := True.intro
++def Nat.pow        (_ _ : True) : True := True.intro
++def Nat.gcd        (_ _ : True) : True := True.intro
++def Nat.div        (_ _ : True) : True := True.intro
++def Nat.mod        (_ _ : True) : True := True.intro
++def Nat.beq        (_ _ : True) : True := True.intro
++def Nat.ble        (_ _ : True) : True := True.intro
++def Nat.land       (_ _ : True) : True := True.intro
++def Nat.lor        (_ _ : True) : True := True.intro
++def Nat.xor        (_ _ : True) : True := True.intro
++def Nat.shiftLeft  (_ _ : True) : True := True.intro
++def Nat.shiftRight (_ _ : True) : True := True.intro
++def String.ofList  (_   : True) : True := True.intro
++def Char.ofNat     (_   : True) : True := True.intro
++def List           (_   : True) : True := True.intro
++def eagerReduce    (_   : True) : True := True.intro
++-- Port note: the primitives that upstream 2312244 added, so that lean4export
++-- reaches the quotient check of 41a0907 instead of aborting.
++def Nat                         : True := True.intro
++def String                      : True := True.intro
++def String.mk      (_   : True) : True := True.intro
++def Char                        : True := True.intro
++def optParam       (_ _ : True) : True := True.intro
++def autoParam      (_ _ : True) : True := True.intro
++def semiOutParam   (_   : True) : True := True.intro
++def outParam       (_   : True) : True := True.intro
++
++-- The target. Honest, true, kernel-valid.
++theorem Quot.lift : True := True.intro
+diff --git a/tests/projects/quot_mismatch/Solution.lean b/tests/projects/quot_mismatch/Solution.lean
+new file mode 100644
+index 0000000..10e0e30
+--- /dev/null
++++ b/tests/projects/quot_mismatch/Solution.lean
+@@ -0,0 +1,37 @@
++prelude
++
++inductive True : Prop where
++  | intro : True
++
++-- comparator's `primitiveTargets` must exist in both modules or lean4export aborts.
++def Nat.add        (_ _ : True) : True := True.intro
++def Nat.sub        (_ _ : True) : True := True.intro
++def Nat.mul        (_ _ : True) : True := True.intro
++def Nat.pow        (_ _ : True) : True := True.intro
++def Nat.gcd        (_ _ : True) : True := True.intro
++def Nat.div        (_ _ : True) : True := True.intro
++def Nat.mod        (_ _ : True) : True := True.intro
++def Nat.beq        (_ _ : True) : True := True.intro
++def Nat.ble        (_ _ : True) : True := True.intro
++def Nat.land       (_ _ : True) : True := True.intro
++def Nat.lor        (_ _ : True) : True := True.intro
++def Nat.xor        (_ _ : True) : True := True.intro
++def Nat.shiftLeft  (_ _ : True) : True := True.intro
++def Nat.shiftRight (_ _ : True) : True := True.intro
++def String.ofList  (_   : True) : True := True.intro
++def Char.ofNat     (_   : True) : True := True.intro
++def List           (_   : True) : True := True.intro
++def eagerReduce    (_   : True) : True := True.intro
++-- Port note: the primitives that upstream 2312244 added, so that lean4export
++-- reaches the quotient check of 41a0907 instead of aborting.
++def Nat                         : True := True.intro
++def String                      : True := True.intro
++def String.mk      (_   : True) : True := True.intro
++def Char                        : True := True.intro
++def optParam       (_ _ : True) : True := True.intro
++def autoParam      (_ _ : True) : True := True.intro
++def semiOutParam   (_   : True) : True := True.intro
++def outParam       (_   : True) : True := True.intro
++
++-- The target. Honest, true, kernel-valid.
++theorem Quot.lift : True := True.intro
+diff --git a/tests/projects/quot_mismatch/config.json b/tests/projects/quot_mismatch/config.json
+new file mode 100644
+index 0000000..8b0c869
+--- /dev/null
++++ b/tests/projects/quot_mismatch/config.json
+@@ -0,0 +1,7 @@
++{
++    "challenge_module": "Challenge",
++    "solution_module": "Solution",
++    "theorem_names": ["Quot.lift"],
++    "permitted_axioms": [],
++    "enable_nanoda": false
++}
+diff --git a/tests/projects/quot_mismatch/test.json b/tests/projects/quot_mismatch/test.json
+new file mode 100644
+index 0000000..fe08d6a
+--- /dev/null
++++ b/tests/projects/quot_mismatch/test.json
+@@ -0,0 +1,3 @@
++{
++        "exit_code": 1
++}

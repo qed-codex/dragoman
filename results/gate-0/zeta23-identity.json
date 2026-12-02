@@ -1,0 +1,5365 @@
+{
+  "all_pass": true,
+  "declarations_correct": 5054,
+  "declarations_total": 5054,
+  "grader_revision": "4193f440a716e6c6",
+  "modules": [
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "ChallengeDeps",
+      "outcomes": {
+        "correct": 15,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 15
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": {
+        "message": "Your solution is okay!",
+        "result": "pass"
+      },
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Solution",
+      "outcomes": {
+        "correct": 18,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 18
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23",
+      "outcomes": {
+        "correct": 0,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 0
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Analytic.RectangleLogDeriv",
+      "outcomes": {
+        "correct": 5,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 5
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Analytic.Stirling",
+      "outcomes": {
+        "correct": 2,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 2
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Assembly",
+      "outcomes": {
+        "correct": 105,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 105
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Assembly.Certificate",
+      "outcomes": {
+        "correct": 3,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 3
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Assembly.CertificateC3",
+      "outcomes": {
+        "correct": 2,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 2
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Assembly.Inputs",
+      "outcomes": {
+        "correct": 3,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 3
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Assembly.SeamMult",
+      "outcomes": {
+        "correct": 3,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 3
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Chebyshev",
+      "outcomes": {
+        "correct": 18,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 18
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Defs",
+      "outcomes": {
+        "correct": 70,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 70
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Defs.Counting",
+      "outcomes": {
+        "correct": 8,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 8
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Defs.LeafIntegrals",
+      "outcomes": {
+        "correct": 4,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 4
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Defs.Profile",
+      "outcomes": {
+        "correct": 4,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 4
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ExplicitFormula",
+      "outcomes": {
+        "correct": 49,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 49
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ExplicitFormula.Bridge",
+      "outcomes": {
+        "correct": 8,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 8
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Final",
+      "outcomes": {
+        "correct": 45,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 45
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.FinalMult",
+      "outcomes": {
+        "correct": 14,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 14
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.FromPNTPlus.Auxiliary",
+      "outcomes": {
+        "correct": 12,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 12
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.FromPNTPlus.EulerMaclaurin",
+      "outcomes": {
+        "correct": 7,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 7
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.FromPNTPlus.Fourier",
+      "outcomes": {
+        "correct": 17,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 17
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.FromPNTPlus.Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "outcomes": {
+        "correct": 1,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 1
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.FromPNTPlus.Mertens",
+      "outcomes": {
+        "correct": 13,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 13
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.FromPNTPlus.Rectangle",
+      "outcomes": {
+        "correct": 43,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 43
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.FromPNTPlus.ResidueCalcOnRectangles",
+      "outcomes": {
+        "correct": 68,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 68
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.FromPNTPlus.Sobolev",
+      "outcomes": {
+        "correct": 54,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 54
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.FromPNTPlus.StrongPNTPrefix",
+      "outcomes": {
+        "correct": 21,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 21
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.FromPNTPlus.ZetaBounds",
+      "outcomes": {
+        "correct": 150,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 150
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.FromPNTPlus.ZetaConj",
+      "outcomes": {
+        "correct": 5,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 5
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.GammaFacts",
+      "outcomes": {
+        "correct": 3,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 3
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.GammaFacts.Complete",
+      "outcomes": {
+        "correct": 2,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 2
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.GammaFacts.IntMu",
+      "outcomes": {
+        "correct": 5,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 5
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.GammaFacts.Mu",
+      "outcomes": {
+        "correct": 13,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 13
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.GammaFacts.Series",
+      "outcomes": {
+        "correct": 14,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 14
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.GammaFacts.StirlingVert",
+      "outcomes": {
+        "correct": 43,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 43
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Hypotheses",
+      "outcomes": {
+        "correct": 6,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 6
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Hypotheses.GzGp",
+      "outcomes": {
+        "correct": 11,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 11
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.LinAlg",
+      "outcomes": {
+        "correct": 0,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 0
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.LinAlg.HermitianPosPart",
+      "outcomes": {
+        "correct": 24,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 24
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.LinAlg.Inertia",
+      "outcomes": {
+        "correct": 2,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 2
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.LinAlg.PosIndex",
+      "outcomes": {
+        "correct": 13,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 13
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.LinAlg.RankTrace",
+      "outcomes": {
+        "correct": 11,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 11
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.LinAlg.Sylvester",
+      "outcomes": {
+        "correct": 15,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 15
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.LinAlg.VonNeumann",
+      "outcomes": {
+        "correct": 6,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 6
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.LinAlg.Weyl",
+      "outcomes": {
+        "correct": 2,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 2
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.MV",
+      "outcomes": {
+        "correct": 19,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 19
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.MV.Duality",
+      "outcomes": {
+        "correct": 12,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 12
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.MV.Eigen",
+      "outcomes": {
+        "correct": 2,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 2
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.MV.EigenIdentity",
+      "outcomes": {
+        "correct": 1,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 1
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.MV.Final",
+      "outcomes": {
+        "correct": 3,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 3
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.MV.Quadratic",
+      "outcomes": {
+        "correct": 4,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 4
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.MV.Spacing",
+      "outcomes": {
+        "correct": 11,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 11
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Main",
+      "outcomes": {
+        "correct": 29,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 29
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.PairCeiling.Bridge",
+      "outcomes": {
+        "correct": 8,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 8
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.PairCeiling.Ceiling",
+      "outcomes": {
+        "correct": 2,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 2
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.PairCeiling.CeilingLaw256",
+      "outcomes": {
+        "correct": 3,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 3
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.PairCeiling.Defs",
+      "outcomes": {
+        "correct": 12,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 12
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.PairCeiling.Grid",
+      "outcomes": {
+        "correct": 4,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 4
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.PairCeiling.LawN256",
+      "outcomes": {
+        "correct": 2,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 2
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.PairCeiling.NearCUE",
+      "outcomes": {
+        "correct": 7,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 7
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.PairCeiling.NumericCert",
+      "outcomes": {
+        "correct": 30,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 30
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.PairCeiling.RowCert",
+      "outcomes": {
+        "correct": 8,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 8
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.PairCeiling.Signed",
+      "outcomes": {
+        "correct": 6,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 6
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.PairCeiling.Stability",
+      "outcomes": {
+        "correct": 24,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 24
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.PiFacts",
+      "outcomes": {
+        "correct": 8,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 8
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Poisson",
+      "outcomes": {
+        "correct": 19,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 19
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Poisson.PaperFT",
+      "outcomes": {
+        "correct": 14,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 14
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Prelude.InstancePriorities",
+      "outcomes": {
+        "correct": 0,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 0
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.PrimeSideA",
+      "outcomes": {
+        "correct": 6,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 6
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.PrimeSideA.Basic",
+      "outcomes": {
+        "correct": 72,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 72
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.PrimeSideA.Bridge",
+      "outcomes": {
+        "correct": 3,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 3
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.PrimeSideA.CrossMuP",
+      "outcomes": {
+        "correct": 2,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 2
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.PrimeSideA.CrossMuPCore",
+      "outcomes": {
+        "correct": 9,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 9
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.PrimeSideA.Defs",
+      "outcomes": {
+        "correct": 20,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 20
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.PrimeSideA.Ends",
+      "outcomes": {
+        "correct": 5,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 5
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.PrimeSideA.EndsCore",
+      "outcomes": {
+        "correct": 69,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 69
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.PrimeSideA.EndsE1",
+      "outcomes": {
+        "correct": 27,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 27
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.PrimeSideA.EndsE2",
+      "outcomes": {
+        "correct": 9,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 9
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.PrimeSideA.EndsNu",
+      "outcomes": {
+        "correct": 38,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 38
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.PrimeSideA.EndsWeighted",
+      "outcomes": {
+        "correct": 12,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 12
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.PrimeSideA.MuMu",
+      "outcomes": {
+        "correct": 3,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 3
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.PrimeSideB",
+      "outcomes": {
+        "correct": 53,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 53
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.PrimeSideB.Concrete",
+      "outcomes": {
+        "correct": 21,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 21
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.PrimeSideB.Final",
+      "outcomes": {
+        "correct": 1,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 1
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.PrimeSideB.PP",
+      "outcomes": {
+        "correct": 14,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 14
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.PrimeSideB.PPKernel",
+      "outcomes": {
+        "correct": 55,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 55
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.PrimeSideB.PPOffDiag",
+      "outcomes": {
+        "correct": 1,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 1
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.PrimeSideB.Traces",
+      "outcomes": {
+        "correct": 4,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 4
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.PrimeSideTemp",
+      "outcomes": {
+        "correct": 4,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 4
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.RvM.Backlund",
+      "outcomes": {
+        "correct": 19,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 19
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.RvM.BacklundDefs",
+      "outcomes": {
+        "correct": 2,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 2
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.RvM.CountByIntegral",
+      "outcomes": {
+        "correct": 8,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 8
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.RvM.Defs",
+      "outcomes": {
+        "correct": 3,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 3
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.RvM.Fold",
+      "outcomes": {
+        "correct": 12,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 12
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.RvM.GammaSide",
+      "outcomes": {
+        "correct": 11,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 11
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.RvM.Halving",
+      "outcomes": {
+        "correct": 6,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 6
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.RvM.LocalCount",
+      "outcomes": {
+        "correct": 11,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 11
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.RvM.MainTerm",
+      "outcomes": {
+        "correct": 6,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 6
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.RvM.NcountWindow",
+      "outcomes": {
+        "correct": 3,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 3
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.RvM.ReZeroCount",
+      "outcomes": {
+        "correct": 8,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 8
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.RvM.Statement",
+      "outcomes": {
+        "correct": 1,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 1
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.RvM.ZetaGrowth",
+      "outcomes": {
+        "correct": 15,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 15
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Statement",
+      "outcomes": {
+        "correct": 28,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 28
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Statement.Seam",
+      "outcomes": {
+        "correct": 7,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 7
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Statement.SeamClosed",
+      "outcomes": {
+        "correct": 10,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 10
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Tail",
+      "outcomes": {
+        "correct": 44,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 44
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Tail.Basic",
+      "outcomes": {
+        "correct": 11,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 11
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Tail.Count",
+      "outcomes": {
+        "correct": 14,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 14
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Tail.Grid",
+      "outcomes": {
+        "correct": 5,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 5
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Tail.Package",
+      "outcomes": {
+        "correct": 2,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 2
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Tail.RankOne",
+      "outcomes": {
+        "correct": 8,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 8
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Taper",
+      "outcomes": {
+        "correct": 55,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 55
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Taper.Basic",
+      "outcomes": {
+        "correct": 30,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 30
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Taper.Decay",
+      "outcomes": {
+        "correct": 61,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 61
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Taper.Fourier",
+      "outcomes": {
+        "correct": 49,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 49
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Taper.Gevrey",
+      "outcomes": {
+        "correct": 43,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 43
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Taper.GevreyPhi",
+      "outcomes": {
+        "correct": 1,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 1
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Taper.GevreyRamps",
+      "outcomes": {
+        "correct": 17,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 17
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Taper.Norms",
+      "outcomes": {
+        "correct": 14,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 14
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Taper.Params",
+      "outcomes": {
+        "correct": 35,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 35
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Taper.Strip",
+      "outcomes": {
+        "correct": 8,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 8
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmD.AssemblyD",
+      "outcomes": {
+        "correct": 5,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 5
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmD.BridgeD",
+      "outcomes": {
+        "correct": 8,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 8
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmD.Concrete",
+      "outcomes": {
+        "correct": 5,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 5
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmD.Endgame",
+      "outcomes": {
+        "correct": 4,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 4
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmD.Final",
+      "outcomes": {
+        "correct": 11,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 11
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmD.Functional",
+      "outcomes": {
+        "correct": 31,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 31
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmD.Limit",
+      "outcomes": {
+        "correct": 16,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 16
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmD.Mult",
+      "outcomes": {
+        "correct": 13,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 13
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmD.PP",
+      "outcomes": {
+        "correct": 2,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 2
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmD.ParamsD",
+      "outcomes": {
+        "correct": 19,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 19
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmD.PsiC",
+      "outcomes": {
+        "correct": 28,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 28
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmD.Traces",
+      "outcomes": {
+        "correct": 7,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 7
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmD.Window",
+      "outcomes": {
+        "correct": 26,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 26
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmD.WindowCore",
+      "outcomes": {
+        "correct": 85,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 85
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmD.WindowLocalHyps",
+      "outcomes": {
+        "correct": 1,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 1
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmD.ZeroSideD",
+      "outcomes": {
+        "correct": 19,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 19
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmDE.Concrete",
+      "outcomes": {
+        "correct": 5,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 5
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmDE.Endgame",
+      "outcomes": {
+        "correct": 4,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 4
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmDE.Final",
+      "outcomes": {
+        "correct": 8,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 8
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmDE.Limit",
+      "outcomes": {
+        "correct": 2,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 2
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmDE.Mult",
+      "outcomes": {
+        "correct": 7,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 7
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmDE.PP",
+      "outcomes": {
+        "correct": 1,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 1
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmDE.Traces",
+      "outcomes": {
+        "correct": 3,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 3
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmDE.TracesHyp",
+      "outcomes": {
+        "correct": 1,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 1
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmDE.ZeroSide",
+      "outcomes": {
+        "correct": 3,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 3
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.AssemblyQ",
+      "outcomes": {
+        "correct": 22,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 22
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.BacklundChi",
+      "outcomes": {
+        "correct": 15,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 15
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.ChebCoprime",
+      "outcomes": {
+        "correct": 3,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 3
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.ContourChi",
+      "outcomes": {
+        "correct": 1,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 1
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.CountByIntegralChi",
+      "outcomes": {
+        "correct": 19,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 19
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.CrossMuPChi",
+      "outcomes": {
+        "correct": 2,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 2
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.EFLitChi",
+      "outcomes": {
+        "correct": 12,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 12
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.Final",
+      "outcomes": {
+        "correct": 8,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 8
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.FoldChi",
+      "outcomes": {
+        "correct": 14,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 14
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.FullLineChi",
+      "outcomes": {
+        "correct": 5,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 5
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.FullLineChiAssembly",
+      "outcomes": {
+        "correct": 5,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 5
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.FullLineChiFold",
+      "outcomes": {
+        "correct": 4,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 4
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.FullLineChiProof",
+      "outcomes": {
+        "correct": 17,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 17
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.GammaFactsChiProof",
+      "outcomes": {
+        "correct": 19,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 19
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.GammaSideChi",
+      "outcomes": {
+        "correct": 8,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 8
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.GzGpChi",
+      "outcomes": {
+        "correct": 3,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 3
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.HorizontalChi",
+      "outcomes": {
+        "correct": 1,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 1
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.Hypotheses",
+      "outcomes": {
+        "correct": 18,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 18
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.IntMuChi",
+      "outcomes": {
+        "correct": 9,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 9
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.LGrowth",
+      "outcomes": {
+        "correct": 20,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 20
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.LandauChi",
+      "outcomes": {
+        "correct": 1,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 1
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.LocalCountChi",
+      "outcomes": {
+        "correct": 5,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 5
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.Main",
+      "outcomes": {
+        "correct": 22,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 22
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.MainChi",
+      "outcomes": {
+        "correct": 2,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 2
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.MainTermChi",
+      "outcomes": {
+        "correct": 9,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 9
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.MuMuChi",
+      "outcomes": {
+        "correct": 3,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 3
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.Mult",
+      "outcomes": {
+        "correct": 7,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 7
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.PPChi",
+      "outcomes": {
+        "correct": 22,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 22
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.PrimeSideChi",
+      "outcomes": {
+        "correct": 26,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 26
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.ReZeroCountChi",
+      "outcomes": {
+        "correct": 7,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 7
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.RvMChi",
+      "outcomes": {
+        "correct": 1,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 1
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.RvMChiDefs",
+      "outcomes": {
+        "correct": 1,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 1
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.SeamL",
+      "outcomes": {
+        "correct": 15,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 15
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.Statement",
+      "outcomes": {
+        "correct": 22,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 22
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.TracesChi",
+      "outcomes": {
+        "correct": 20,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 20
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.TracesHypChi",
+      "outcomes": {
+        "correct": 7,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 7
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ThmE.VerticalLineChi",
+      "outcomes": {
+        "correct": 5,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 5
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.TracesBoundsE",
+      "outcomes": {
+        "correct": 5,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 5
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.Unconditional",
+      "outcomes": {
+        "correct": 4,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 4
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.WeilEF.Contour",
+      "outcomes": {
+        "correct": 1,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 1
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.WeilEF.Effective",
+      "outcomes": {
+        "correct": 17,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 17
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.WeilEF.FullLine",
+      "outcomes": {
+        "correct": 19,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 19
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.WeilEF.FullLineAssembly",
+      "outcomes": {
+        "correct": 3,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 3
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.WeilEF.GammaRBracket",
+      "outcomes": {
+        "correct": 3,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 3
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.WeilEF.GoodHeights",
+      "outcomes": {
+        "correct": 8,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 8
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.WeilEF.Horizontal",
+      "outcomes": {
+        "correct": 1,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 1
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.WeilEF.Landau",
+      "outcomes": {
+        "correct": 9,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 9
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.WeilEF.Main",
+      "outcomes": {
+        "correct": 3,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 3
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.WeilEF.VerticalLine",
+      "outcomes": {
+        "correct": 18,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 18
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.WeilEF.XiLogDeriv",
+      "outcomes": {
+        "correct": 7,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 7
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.WeilEF.ZeroSumLimit",
+      "outcomes": {
+        "correct": 1,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 1
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.WeilEF.ZeroSummability",
+      "outcomes": {
+        "correct": 16,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 16
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.WeilEF.ZeroSummabilityGen",
+      "outcomes": {
+        "correct": 0,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 0
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Assembly",
+      "outcomes": {
+        "correct": 22,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 22
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Certificate",
+      "outcomes": {
+        "correct": 5,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 5
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Certificate.AtOne",
+      "outcomes": {
+        "correct": 21,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 21
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Certificate.D1",
+      "outcomes": {
+        "correct": 40,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 40
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Certificate.Poly",
+      "outcomes": {
+        "correct": 31,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 31
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.CertificateFn",
+      "outcomes": {
+        "correct": 2,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 2
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Coeff",
+      "outcomes": {
+        "correct": 3,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 3
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Coeff.Abel",
+      "outcomes": {
+        "correct": 11,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 11
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Coeff.Basic",
+      "outcomes": {
+        "correct": 40,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 40
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Coeff.DiagLaw",
+      "outcomes": {
+        "correct": 15,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 15
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Coeff.H3",
+      "outcomes": {
+        "correct": 3,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 3
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Coeff.LSeries",
+      "outcomes": {
+        "correct": 29,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 29
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Coeff.LT",
+      "outcomes": {
+        "correct": 6,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 6
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Coeff.LayerOne",
+      "outcomes": {
+        "correct": 5,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 5
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Coeff.MainTerm.Asymp",
+      "outcomes": {
+        "correct": 18,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 18
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Coeff.MainTerm.Squarefree",
+      "outcomes": {
+        "correct": 17,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 17
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Coeff.NonSquarefree",
+      "outcomes": {
+        "correct": 34,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 34
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Coeff.Param",
+      "outcomes": {
+        "correct": 10,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 10
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Coeff.PowerSums",
+      "outcomes": {
+        "correct": 13,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 13
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Coeff.PrimeSums",
+      "outcomes": {
+        "correct": 4,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 4
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Coeff.Reexpansion",
+      "outcomes": {
+        "correct": 3,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 3
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Coeff.ReexpansionGen",
+      "outcomes": {
+        "correct": 15,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 15
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Coeff.ReexpansionW",
+      "outcomes": {
+        "correct": 5,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 5
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Coeff.Tail",
+      "outcomes": {
+        "correct": 9,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 9
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Coeff.Upper",
+      "outcomes": {
+        "correct": 16,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 16
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Defs",
+      "outcomes": {
+        "correct": 45,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 45
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.ExplicitFormula",
+      "outcomes": {
+        "correct": 3,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 3
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.ExplicitFormula.Contour",
+      "outcomes": {
+        "correct": 4,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 4
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.ExplicitFormula.DirichletLine",
+      "outcomes": {
+        "correct": 13,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 13
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.ExplicitFormula.EntryError",
+      "outcomes": {
+        "correct": 15,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 15
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.ExplicitFormula.Expansion",
+      "outcomes": {
+        "correct": 107,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 107
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.ExplicitFormula.FamilyFacts",
+      "outcomes": {
+        "correct": 3,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 3
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.ExplicitFormula.FullLine",
+      "outcomes": {
+        "correct": 29,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 29
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.ExplicitFormula.GramBridge",
+      "outcomes": {
+        "correct": 16,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 16
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.ExplicitFormula.JTerm",
+      "outcomes": {
+        "correct": 10,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 10
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.ExplicitFormula.LineBound",
+      "outcomes": {
+        "correct": 5,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 5
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.ExplicitFormula.LitCorr",
+      "outcomes": {
+        "correct": 20,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 20
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.ExplicitFormula.Main",
+      "outcomes": {
+        "correct": 10,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 10
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.ExplicitFormula.PrimeTermJ",
+      "outcomes": {
+        "correct": 12,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 12
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.ExplicitFormula.TestWeight",
+      "outcomes": {
+        "correct": 99,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 99
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.ExplicitFormula.XiEFAssembly",
+      "outcomes": {
+        "correct": 10,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 10
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.ExplicitFormula.ZeroFree",
+      "outcomes": {
+        "correct": 48,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 48
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.FamilyFlat",
+      "outcomes": {
+        "correct": 2,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 2
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.FamilyHyps",
+      "outcomes": {
+        "correct": 15,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 15
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.FamilyHypsV",
+      "outcomes": {
+        "correct": 10,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 10
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Final",
+      "outcomes": {
+        "correct": 48,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 48
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Hardy.Basic",
+      "outcomes": {
+        "correct": 38,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 38
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Hardy.Contour",
+      "outcomes": {
+        "correct": 8,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 8
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Hardy.Count",
+      "outcomes": {
+        "correct": 13,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 13
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Hardy.EFBasic",
+      "outcomes": {
+        "correct": 35,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 35
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Hardy.EFContour",
+      "outcomes": {
+        "correct": 17,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 17
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Hardy.EFContour.Analytic",
+      "outcomes": {
+        "correct": 37,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 37
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Hardy.EFContour.Limit",
+      "outcomes": {
+        "correct": 5,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 5
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Hardy.EFContour.Poles",
+      "outcomes": {
+        "correct": 31,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 31
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Hardy.EFContour.Rectangle",
+      "outcomes": {
+        "correct": 42,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 42
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Hardy.EFExpansion",
+      "outcomes": {
+        "correct": 48,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 48
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Hardy.EFFinal",
+      "outcomes": {
+        "correct": 4,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 4
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Hardy.EFJTermW",
+      "outcomes": {
+        "correct": 4,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 4
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Hardy.EFLitCorrW",
+      "outcomes": {
+        "correct": 9,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 9
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Hardy.EFMain",
+      "outcomes": {
+        "correct": 12,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 12
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Hardy.EFWeights",
+      "outcomes": {
+        "correct": 8,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 8
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Hardy.GoodHeightsW",
+      "outcomes": {
+        "correct": 4,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 4
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Hardy.GramBridgeW",
+      "outcomes": {
+        "correct": 7,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 7
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Hardy.Omega",
+      "outcomes": {
+        "correct": 16,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 16
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Hardy.Seam",
+      "outcomes": {
+        "correct": 9,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 9
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Hardy.TwoLine",
+      "outcomes": {
+        "correct": 13,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 13
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Hardy.ZFunction",
+      "outcomes": {
+        "correct": 48,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 48
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Hardy.ZeroFree",
+      "outcomes": {
+        "correct": 23,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 23
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Inputs",
+      "outcomes": {
+        "correct": 10,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 10
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.PrimeSide.Abel",
+      "outcomes": {
+        "correct": 1,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 1
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.PrimeSide.Concrete",
+      "outcomes": {
+        "correct": 19,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 19
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.PrimeSide.Cross",
+      "outcomes": {
+        "correct": 2,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 2
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.PrimeSide.Density",
+      "outcomes": {
+        "correct": 17,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 17
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.PrimeSide.Final",
+      "outcomes": {
+        "correct": 9,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 9
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.PrimeSide.Moments",
+      "outcomes": {
+        "correct": 13,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 13
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.PrimeSide.PP",
+      "outcomes": {
+        "correct": 19,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 19
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.PrimeSide.PPUpper",
+      "outcomes": {
+        "correct": 3,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 3
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.PrimeSide.Trace",
+      "outcomes": {
+        "correct": 5,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 5
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.PrimeSide.Traces",
+      "outcomes": {
+        "correct": 22,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 22
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.QuarticWindow",
+      "outcomes": {
+        "correct": 0,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 0
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.QuarticWindow.Family",
+      "outcomes": {
+        "correct": 2,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 2
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.QuarticWindow.ModWindow",
+      "outcomes": {
+        "correct": 29,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 29
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.QuarticWindow.Moments",
+      "outcomes": {
+        "correct": 24,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 24
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.QuarticWindow.Params",
+      "outcomes": {
+        "correct": 23,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 23
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.QuarticWindow.Quartic",
+      "outcomes": {
+        "correct": 28,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 28
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.QuarticWindow.ZeroSide",
+      "outcomes": {
+        "correct": 22,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 22
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Seam",
+      "outcomes": {
+        "correct": 49,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 49
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Statement",
+      "outcomes": {
+        "correct": 43,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 43
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.StatementW",
+      "outcomes": {
+        "correct": 4,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 4
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Transfer",
+      "outcomes": {
+        "correct": 38,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 38
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Transfer.Abstract",
+      "outcomes": {
+        "correct": 12,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 12
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Transfer.Dependence",
+      "outcomes": {
+        "correct": 22,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 22
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Transfer.Inputs",
+      "outcomes": {
+        "correct": 7,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 7
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Transfer.InputsW",
+      "outcomes": {
+        "correct": 1,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 1
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Transfer.W",
+      "outcomes": {
+        "correct": 11,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 11
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Window",
+      "outcomes": {
+        "correct": 32,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 32
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Window.FlatAdm",
+      "outcomes": {
+        "correct": 7,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 7
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.Window.Quartic",
+      "outcomes": {
+        "correct": 5,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 5
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.ZeroCount",
+      "outcomes": {
+        "correct": 5,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 5
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.ZeroCount.ArgBound",
+      "outcomes": {
+        "correct": 8,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 8
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.ZeroCount.Basic",
+      "outcomes": {
+        "correct": 6,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 6
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.ZeroCount.Contour",
+      "outcomes": {
+        "correct": 9,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 9
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.ZeroCount.Generic",
+      "outcomes": {
+        "correct": 5,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 5
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.ZeroCount.GenericRvM",
+      "outcomes": {
+        "correct": 5,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 5
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.ZeroCount.GoodHeights",
+      "outcomes": {
+        "correct": 1,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 1
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.ZeroCount.Landau",
+      "outcomes": {
+        "correct": 5,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 5
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.ZeroCount.Sides",
+      "outcomes": {
+        "correct": 11,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 11
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.XiPrime.ZeroCount.Y",
+      "outcomes": {
+        "correct": 15,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 15
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ZeroSide",
+      "outcomes": {
+        "correct": 135,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 135
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ZeroSide.Final",
+      "outcomes": {
+        "correct": 16,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 16
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ZeroSide.Mult",
+      "outcomes": {
+        "correct": 13,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 13
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ZeroSide.RankTraceMult",
+      "outcomes": {
+        "correct": 40,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 40
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ZeroSide.TightMult",
+      "outcomes": {
+        "correct": 14,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 14
+    },
+    {
+      "clean_compile": true,
+      "comparator_strict": null,
+      "detail": "",
+      "failure_code": null,
+      "full_pass": true,
+      "kernel_pass": true,
+      "module": "Zeta23.ZetaReflect",
+      "outcomes": {
+        "correct": 6,
+        "not_decided": 0,
+        "wrong": 0
+      },
+      "pass": true,
+      "statement_pass": true,
+      "targets": 6
+    }
+  ],
+  "modules_passed": 314,
+  "modules_tested": 314,
+  "project": "Zeta23",
+  "skipped_challenge_modules": [
+    "Challenge"
+  ],
+  "skipped_metaprogramming_modules": [
+    {
+      "module": "Zeta23.FromPNTPlus.Tactic.AdditiveCombination",
+      "reason": "macro, syntax, elab or simproc command"
+    }
+  ],
+  "toolchain": "leanprover/lean4:v4.33.0-rc2",
+  "upstream_commit": "db8472ee0fe3ebea21765160a6e3a04f5eaba4c5",
+  "upstream_repository": "https://github.com/anthropics/formal-math",
+  "upstream_subdir": "zeta23"
+}
