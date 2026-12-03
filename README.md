@@ -29,7 +29,7 @@ dragoman estimate --project <lake-project> --work <work-dir> --informalizer <mod
 dragoman run --project <lake-project> --work <work-dir> --store <store-dir> --landrun <path> --informalizer <model> --reformalizer <model> --cap <usd>
 dragoman regrade --project <lake-project> --work <work-dir> --store <store-dir> --landrun <path>
 dragoman export --project <lake-project> --store <store-dir> --out <bundle-dir>
-dragoman desk --project <lake-project> --work <work-dir> --store <store-dir> --landrun <path> --cap <usd>
+dragoman desk --project <lake-project> --work <work-dir> --store <store-dir> --landrun <path> --cap <usd> [--packages-config <path>]
 ```
 
 ## Layout

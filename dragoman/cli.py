@@ -329,6 +329,85 @@ def cmd_export(args):
 
 
 
+def _read_modules_file(path):
+    with open(path, encoding="utf-8") as f:
+        raw = f.read().strip()
+    if raw.startswith("["):
+        return list(json.loads(raw))
+    return [ln.strip() for ln in raw.splitlines() if ln.strip() and not ln.strip().startswith("#")]
+
+
+def _load_extra_packages_config(config_path, *, elan_home=None, landrun=None, default_comparator=None):
+    from . import desk
+
+    with open(config_path, encoding="utf-8") as f:
+        raw = json.load(f)
+    if isinstance(raw, dict) and "packages" in raw and isinstance(raw["packages"], (dict, list)):
+        raw = raw["packages"]
+    if isinstance(raw, list):
+        entries = [(item.get("package") or item.get("slug") if isinstance(item, dict) else None, item) for item in raw]
+    elif isinstance(raw, dict):
+        entries = list(raw.items())
+    else:
+        require(False, "--packages-config must contain a JSON object or list")
+
+    extra = {}
+    seen_works = set()
+    seen_stores = set()
+    for slug, cfg in entries:
+        require(isinstance(slug, str) and slug, "invalid package slug in --packages-config")
+        require(slug not in extra, f"duplicate package slug {slug!r} in --packages-config")
+        require(isinstance(cfg, dict), f"expected JSON object for package {slug}")
+        pkg_work = cfg.get("work") or cfg.get("work_dir")
+        require(bool(pkg_work), f"missing 'work' directory for package {slug}")
+        pkg_store_path = cfg.get("store")
+        require(bool(pkg_store_path), f"missing 'store' directory for package {slug}")
+        work_real = os.path.realpath(pkg_work)
+        store_real = os.path.realpath(pkg_store_path)
+        require(work_real not in seen_works, f"duplicate work directory {work_real!r} for package {slug}")
+        require(store_real not in seen_stores, f"duplicate store directory {store_real!r} for package {slug}")
+        seen_works.add(work_real)
+        seen_stores.add(store_real)
+        pkg_proj = Project(cfg["project"])
+        if cfg.get("commit"):
+            require(pkg_proj.commit == cfg["commit"],
+                    "package %s HEAD %s does not match commit %s" % (slug, pkg_proj.commit, cfg["commit"]))
+        pkg_tc_dir, pkg_bin_dir = ensure_tools(pkg_proj.toolchain, pkg_work, elan_home=elan_home)
+        if cfg.get("modules"):
+            raw_mods = list(cfg["modules"])
+        elif cfg.get("modules_file"):
+            raw_mods = _read_modules_file(cfg["modules_file"])
+        elif cfg.get("focus"):
+            _, raw_mods = pkg_proj.resolve_focus(cfg["focus"])
+        else:
+            raw_mods = sorted(pkg_proj.modules)
+        eval_mods = [
+            m for m in raw_mods
+            if m not in set(pkg_proj.challenge_modules) and not pkg_proj.metaprogramming_reason(m)
+        ]
+        if cfg.get("prepared_dir"):
+            prepared = desk.load_prepared_dir(pkg_proj, cfg["prepared_dir"], pkg_work, eval_mods)
+            eval_mods = [m for m in eval_mods if m in prepared]
+        else:
+            prepared = prepare_modules(
+                pkg_proj, pkg_tc_dir, pkg_bin_dir, pkg_work, eval_mods,
+                landrun=landrun, compile_context=False, compile_challenge=False,
+            )
+        pkg_store = Store(cfg["store"])
+        pkg_comp = cfg["comparator"] if "comparator" in cfg else default_comparator
+        extra[slug] = {
+            "project": pkg_proj,
+            "tc_dir": pkg_tc_dir,
+            "tools_dir": pkg_bin_dir,
+            "work_dir": pkg_work,
+            "prepared_map": prepared,
+            "ordered_modules": eval_mods,
+            "store": pkg_store,
+            "comparator_dir": pkg_comp,
+        }
+    return extra
+
+
 def cmd_desk(args):
     from decimal import Decimal
     from pathlib import Path as _Path
@@ -355,6 +434,20 @@ def cmd_desk(args):
             landrun=args.landrun, compile_context=False, compile_challenge=False,
         )
     st = Store(args.store)
+    extra_pkgs = {}
+    if getattr(args, "packages_config", None):
+        extra_pkgs = _load_extra_packages_config(
+            args.packages_config, elan_home=args.elan_home,
+            landrun=args.landrun, default_comparator=args.comparator,
+        )
+        primary_work = os.path.realpath(args.work)
+        primary_store = os.path.realpath(st.root)
+        for slug, b in extra_pkgs.items():
+            require(slug != args.package_slug, f"duplicate package slug {slug!r} matches --package-slug")
+            require(os.path.realpath(b["work_dir"]) != primary_work,
+                    f"package {slug!r} shares work directory with primary package")
+            require(os.path.realpath(b["store"].root) != primary_store,
+                    f"package {slug!r} shares store directory with primary package")
     models_cfg = load_models_config(args.models_config)
     creds = load_credentials_file(args.credentials)
     ledger_dir = os.path.join(st.root, "calls")
@@ -366,10 +459,17 @@ def cmd_desk(args):
         project=proj, tc_dir=tc_dir, tools_dir=bin_dir, landrun=args.landrun, work_dir=args.work,
         prepared_map=prepared, ordered_modules=eval_mods, st=st, client_obj=client_obj,
         reformalizer=args.reformalizer, origin_secret=secret, comparator_dir=args.comparator,
-        expected_package=args.package_slug,
+        expected_package=args.package_slug, extra_packages=extra_pkgs,
     )
     srv = desk.serve_desk(dstate, host=args.host, port=args.port)
-    print(json.dumps({"listening": f"http://{args.host}:{args.port}", "modules": len(eval_mods)}), flush=True)
+    pkg_counts = {args.package_slug: len(eval_mods)}
+    for slug, b in extra_pkgs.items():
+        pkg_counts[slug] = len(b["ordered_modules"])
+    print(json.dumps({
+        "listening": f"http://{args.host}:{args.port}",
+        "modules": sum(pkg_counts.values()),
+        "packages": pkg_counts,
+    }), flush=True)
     srv.serve_forever()
     return 0
 
@@ -513,6 +613,7 @@ def build_parser():
     p_desk.add_argument("--port", type=int, default=8815)
     p_desk.add_argument("--secret-env", default="DESK_ORIGIN_SECRET")
     p_desk.add_argument("--package-slug", default="riemann-hypothesis")
+    p_desk.add_argument("--packages-config", help="JSON file mapping extra package slugs to project/prepared/store/work paths")
     p_desk.add_argument("--prepared-dir", help="Pre-extracted inputs directory from 'dragoman prepare'")
     p_desk.add_argument("--modules", nargs="*")
     p_desk.add_argument("--focus", nargs="*")

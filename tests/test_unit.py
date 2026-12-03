@@ -387,6 +387,7 @@ class DeskWorkerTests(unittest.TestCase):
                 continue
             cleaned = re.sub(r"\[--focus[^\]]*\]", "", line)
             cleaned = cleaned.replace("[--mathlib-cache]", "--mathlib-cache")
+            cleaned = re.sub(r"\[(--packages-config\s+<[^>]+>)\]", r"\1", cleaned)
             cleaned = re.sub(r"<[^>]+>", "dummy", cleaned)
             argv = shlex.split(cleaned)[1:]
             ns = parser.parse_args(argv)
@@ -648,6 +649,604 @@ class DeskWorkerTests(unittest.TestCase):
                 self.assertEqual(compiled_mods, ["RoundTrip.Challenge.ModA"])
                 self.assertEqual(dstate.submissions["sid-1"]["status"], "complete")
                 self.assertTrue(dstate.submissions["sid-1"]["verified"])
+
+    def test_desk_multi_package_isolation_and_config(self):
+        from unittest import mock
+        from dragoman import cli, desk, store
+
+        with tempfile.TemporaryDirectory() as tmp:
+            def make_pkg_fixture(slug, commit_hex, lean_ver, decl_name):
+                base = Path(tmp) / slug
+                proj_dir = base / "proj"
+                proj_dir.mkdir(parents=True)
+                (proj_dir / "lean-toolchain").write_text(f"leanprover/lean4:{lean_ver}\n", encoding="utf-8")
+                (proj_dir / "lakefile.toml").write_text(
+                    f'name = "{slug}"\n[[lean_lib]]\nname = "ModShared"\nroots = ["ModShared"]\n',
+                    encoding="utf-8",
+                )
+                (proj_dir / "ModShared.lean").write_text(
+                    f"theorem {decl_name} (n : Nat) : n = n := rfl\n",
+                    encoding="utf-8",
+                )
+                subprocess.run(["git", "init", "-q", str(proj_dir)], check=True)
+                subprocess.run(["git", "-C", str(proj_dir), "config", "user.name", "dial481"], check=True)
+                subprocess.run(
+                    ["git", "-C", str(proj_dir), "config", "user.email", "248182468+dial481@users.noreply.github.com"],
+                    check=True,
+                )
+                subprocess.run(["git", "-C", str(proj_dir), "add", "-A"], check=True)
+                subprocess.run(["git", "-C", str(proj_dir), "commit", "-q", "-m", commit_hex], check=True)
+
+                prep_dir = base / "prep"
+                (prep_dir / "targets").mkdir(parents=True)
+                (prep_dir / "inputs" / "ModShared").mkdir(parents=True)
+                (prep_dir / "harness" / "RoundTrip" / "Context").mkdir(parents=True)
+                full_decl = f"ModShared.{decl_name}"
+                src_sha = grade.sha256_bytes((proj_dir / "ModShared.lean").read_bytes())
+                (prep_dir / "targets" / "ModShared.json").write_text(json.dumps({
+                    "item": "ModShared",
+                    "module": "ModShared",
+                    "path": "ModShared.lean",
+                    "sha256": src_sha,
+                    "anchor": None,
+                    "targets": [{"label": "D1", "name": full_decl, "kind": "theorem", "compiled_kind": "theorem"}],
+                    "private": [],
+                }), encoding="utf-8")
+                (prep_dir / "inputs" / "ModShared" / "declarations.txt").write_text(
+                    f"D1. {full_decl} (theorem)\n", encoding="utf-8"
+                )
+                (prep_dir / "inputs" / "ModShared" / "context.txt").write_text("", encoding="utf-8")
+                (prep_dir / "inputs" / "ModShared" / "source.txt").write_text(
+                    f"theorem {decl_name} (n : Nat) : n = n := rfl\n", encoding="utf-8"
+                )
+                (prep_dir / "harness" / "RoundTrip" / "Context" / "ModShared.lean").write_text("", encoding="utf-8")
+                (prep_dir / "inputs.json").write_text(json.dumps({"ModShared": {"owning_files": 0}}), encoding="utf-8")
+                (prep_dir / "harness-files.json").write_text(
+                    json.dumps({"ModShared": {"project_imports": 0}}), encoding="utf-8"
+                )
+                work_dir = base / "work"
+                ctx_olean = work_dir / "harness-build" / "lib" / "lean" / "RoundTrip" / "Context" / "ModShared.olean"
+                ctx_olean.parent.mkdir(parents=True)
+                ctx_olean.write_bytes(b"olean")
+                st_dir = base / "store"
+                mfile = base / "modules.txt"
+                mfile.write_text("ModShared\n", encoding="utf-8")
+                return {
+                    "proj": project.Project(str(proj_dir)),
+                    "proj_dir": str(proj_dir),
+                    "prep_dir": str(prep_dir),
+                    "work_dir": str(work_dir),
+                    "store_dir": str(st_dir),
+                    "modules_file": str(mfile),
+                    "tc_dir": str(base / "tc"),
+                    "tools_dir": str(base / "tools"),
+                    "decl": full_decl,
+                }
+
+            rh_fix = make_pkg_fixture("riemann-hypothesis", "rh-init", "v4.33.1", "rhThm")
+            eth_fix = make_pkg_fixture("eth", "eth-init", "v4.33.0-rc2", "ethThm")
+
+            cfg_path = Path(tmp) / "packages-config.json"
+            cfg_path.write_text(json.dumps({
+                "eth": {
+                    "project": eth_fix["proj_dir"],
+                    "prepared_dir": eth_fix["prep_dir"],
+                    "store": eth_fix["store_dir"],
+                    "work": eth_fix["work_dir"],
+                    "modules_file": eth_fix["modules_file"],
+                    "comparator": None,
+                }
+            }), encoding="utf-8")
+
+            with mock.patch(
+                "dragoman.cli.ensure_tools",
+                return_value=(eth_fix["tc_dir"], eth_fix["tools_dir"]),
+            ):
+                extra = cli._load_extra_packages_config(str(cfg_path))
+            self.assertIn("eth", extra)
+            self.assertEqual(extra["eth"]["ordered_modules"], ["ModShared"])
+
+            rh_store = store.Store(rh_fix["store_dir"])
+            ledger_dir = Path(rh_store.root) / "calls"
+            ledger_dir.mkdir(parents=True, exist_ok=True)
+
+            class DummyClient:
+                cap = Decimal("5.00")
+                models = {}
+                ledger = ledger_dir
+                def totals(self):
+                    return (Decimal("0"), Decimal("0"))
+                def call(self, model, msgs, call_path):
+                    self.assert_ledger(call_path)
+                    return {"content": "```lean\ntheorem ok : True := trivial\n```\n", "served_model": model}
+                def assert_ledger(self_, call_path):
+                    self.assertEqual(Path(call_path).parent, ledger_dir)
+
+            rh_prep = desk.load_prepared_dir(rh_fix["proj"], rh_fix["prep_dir"], rh_fix["work_dir"], ["ModShared"])
+            dstate = desk.DeskState(
+                project=rh_fix["proj"], tc_dir=rh_fix["tc_dir"], tools_dir=rh_fix["tools_dir"],
+                landrun=os.devnull, work_dir=rh_fix["work_dir"], prepared_map=rh_prep,
+                ordered_modules=["ModShared"], st=rh_store, client_obj=DummyClient(),
+                reformalizer="deepseek/deepseek-v4.1-flash-1017", origin_secret="sec",
+                expected_package="riemann-hypothesis", extra_packages=extra, min_account_bytes=40,
+            )
+
+            # Unconfigured package returns 404
+            self.assertEqual(
+                dstate.lease_next(ip_hash="ip1", package="unknown-pkg", informalizer_model="claude-sonnet-5-5")[0],
+                404,
+            )
+
+            # Leasing ModShared in riemann-hypothesis does NOT block ModShared in eth
+            c_rh, l_rh = dstate.lease_next(
+                ip_hash="ip1", package="riemann-hypothesis", informalizer_model="claude-sonnet-5-5"
+            )
+            self.assertEqual(c_rh, 200)
+            self.assertEqual(l_rh["package"], "riemann-hypothesis")
+            self.assertEqual(l_rh["declarations"], [rh_fix["decl"]])
+
+            c_eth, l_eth = dstate.lease_next(
+                ip_hash="ip2", package="eth", informalizer_model="claude-sonnet-5-5"
+            )
+            self.assertEqual(c_eth, 200)
+            self.assertEqual(l_eth["package"], "eth")
+            self.assertEqual(l_eth["lean_version"], "v4.33.0-rc2")
+            self.assertEqual(l_eth["declarations"], [eth_fix["decl"]])
+
+            # Cross-package submission mismatch is rejected with 401 without consuming lease
+            eth_md = (
+                f"# Setting\n\nSection D1 states `{eth_fix['decl']}`, establishing reflexivity on natural numbers.\n"
+            )
+            c_mismatch, _ = dstate.prescreen_and_enqueue({
+                "lease_id": l_eth["lease_id"],
+                "ip_hash": "ip2",
+                "package": "riemann-hypothesis",
+                "module": "ModShared",
+                "informalizer_model": "claude-sonnet-5-5",
+                "account_markdown": eth_md,
+            })
+            self.assertEqual(c_mismatch, 401)
+
+            c_sub, sub_eth = dstate.prescreen_and_enqueue({
+                "lease_id": l_eth["lease_id"],
+                "ip_hash": "ip2",
+                "package": "eth",
+                "module": "ModShared",
+                "informalizer_model": "claude-sonnet-5-5",
+                "account_markdown": eth_md,
+            })
+            self.assertEqual(c_sub, 202)
+            self.assertEqual(sub_eth["package"], "eth")
+
+            job_eth = dstate.work_queue.get_nowait()
+            self.assertEqual(job_eth["package"], "eth")
+
+            seen_grade_calls = []
+            def fake_grade(proj, tc, tools, lr, wdir, pitem, cands, odir, **kw):
+                seen_grade_calls.append((proj.commit, tc, tools, wdir))
+                return ({
+                    "desk": {
+                        "admitted": True, "failure_code": None, "detail": None,
+                        "clean_compile": True, "errors": 0, "header_mismatch": False,
+                        "kernel_rejected": [], "comparator_strict": None,
+                        "outcomes": {"correct": 1, "wrong": 0, "not_decided": 0},
+                        "statement_pass": True, "kernel_pass": True, "full_pass": True,
+                        "targets": [{
+                            "label": "D1", "name": eth_fix["decl"], "kind": "theorem",
+                            "outcome": "correct", "statement_pass": True, "kernel_pass": True,
+                            "full_pass": True, "axioms": [],
+                        }],
+                    }
+                }, {})
+
+            with mock.patch("dragoman.grade.grade_candidates", side_effect=fake_grade):
+                dstate.process_one_job(job_eth)
+
+            self.assertEqual(len(seen_grade_calls), 1)
+            self.assertEqual(seen_grade_calls[0][:3], (eth_fix["proj"].commit, eth_fix["tc_dir"], eth_fix["tools_dir"]))
+            self.assertTrue(seen_grade_calls[0][3].startswith(eth_fix["work_dir"]))
+            self.assertEqual(len(rh_store.all_attempts()), 0)
+            eth_attempts = extra["eth"]["store"].all_attempts()
+            self.assertEqual(len(eth_attempts), 1)
+            self.assertEqual(eth_attempts[0]["package"], "eth")
+            self.assertTrue(eth_attempts[0]["verified"])
+
+    def test_desk_two_tier_model_diversity_queue(self):
+        from dragoman import desk, store
+
+        self.assertEqual(desk._model_key("anthropic/claude-sonnet-5-5"), "claude-sonnet-5-5")
+        self.assertEqual(desk._model_key("openrouter/anthropic/claude-sonnet-5-5"), "claude-sonnet-5-5")
+        self.assertEqual(desk._model_key("Claude Sonnet 5.5"), "claude-sonnet-5-5")
+        self.assertEqual(desk._model_key("google/gemini-4-hydrogen"), "gemini-4-hydrogen")
+        self.assertEqual(desk._model_key("vendor/"), "")
+        self.assertEqual(desk._model_key("///"), "")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            proj_root = Path(tmp) / "proj"
+            proj_root.mkdir()
+            prep = {}
+            for m in ("ModA", "ModB"):
+                (proj_root / f"{m}.lean").write_text(f"theorem {m}_thm : True := trivial\n", encoding="utf-8")
+                in_dir = Path(tmp) / f"in_{m}"
+                in_dir.mkdir()
+                (in_dir / "declarations.txt").write_text(f"D1. {m}.thm (theorem)\n", encoding="utf-8")
+                (in_dir / "context.txt").write_text("", encoding="utf-8")
+                (in_dir / "source.txt").write_text("theorem thm : True := trivial\n", encoding="utf-8")
+                tpath = Path(tmp) / f"targets_{m}.json"
+                tpath.write_text(
+                    json.dumps({"targets": [{"name": f"{m}.thm", "kind": "theorem"}]}), encoding="utf-8"
+                )
+                prep[m] = {
+                    "module": m,
+                    "path": f"{m}.lean",
+                    "sha256": ("a" if m == "ModA" else "b") * 64,
+                    "targets_count": 1,
+                    "targets_path": str(tpath),
+                    "inputs_dir": str(in_dir),
+                    "harness_build_dir": os.path.join(tmp, "hb"),
+                    "context_lean_path": os.path.join(tmp, f"ctx_{m}.lean"),
+                }
+
+            class DummyProj:
+                name = "eth"
+                root = str(proj_root)
+                commit = "e" * 40
+                lean_version = "v4.33.1"
+                mathlib_rev = "0df444a360ea"
+
+            st = store.Store(os.path.join(tmp, "store"))
+            dstate = desk.DeskState(
+                project=DummyProj(), tc_dir=tmp, tools_dir=tmp, landrun=os.devnull, work_dir=tmp,
+                prepared_map=prep, ordered_modules=["ModA", "ModB"], st=st, client_obj=None,
+                reformalizer="deepseek/deepseek-v4.1-flash-1017", origin_secret="sec",
+                expected_package="eth", max_attempts_per_module=3, max_verified_models_per_module=3,
+            )
+
+            # Empty/punctuation model key rejected with 400
+            self.assertEqual(dstate.lease_next(ip_hash="ip1", package="eth", informalizer_model="---")[0], 400)
+            # Overlong / invalid-type lease_next parameters rejected with 400 symmetrically with prescreen_and_enqueue
+            self.assertEqual(dstate.lease_next(ip_hash="x" * 129, package="eth", informalizer_model="m1")[0], 400)
+            self.assertEqual(dstate.lease_next(ip_hash="ip1", package="x" * 129, informalizer_model="m1")[0], 400)
+            self.assertEqual(dstate.lease_next(ip_hash="ip1", package="eth", informalizer_model="x" * 129)[0], 400)
+            self.assertEqual(
+                dstate.lease_next(ip_hash="ip1", package="eth", informalizer_model="m1", contributor="x" * 65)[0], 400
+            )
+            self.assertEqual(
+                dstate.lease_next(ip_hash="ip1", package="eth", informalizer_model="m1", agent_harness="x" * 129)[0], 400
+            )
+            self.assertEqual(
+                dstate.lease_next(ip_hash="ip1", package="eth", informalizer_model="m1", contributor=123)[0], 400
+            )
+
+            # ModA verified by anthropic/claude-sonnet-5-5; ModB still unverified -> Tier 0 serves ModB first!
+            st.record_attempt({
+                "project_commit": DummyProj.commit, "package": "eth", "module": "ModA", "module_sha256": "a" * 64,
+                "sample": 1, "reformalize_sample": 1, "context_mode": "signatures",
+                "informalizer": "anthropic/claude-sonnet-5-5", "reformalizer": "deepseek/deepseek-v4.1-flash-1017",
+                "account_sha256": "1" * 64, "context_sha256": "c" * 64, "rebuild_sha256": "r" * 64,
+                "judgment_key": "j" * 32, "outcomes": {"correct": 1, "wrong": 0, "not_decided": 0},
+                "verified": True,
+            })
+            c1, l1 = dstate.lease_next(ip_hash="ip1", package="eth", informalizer_model="google/gemini-4-hydrogen")
+            self.assertEqual(c1, 200)
+            self.assertEqual(l1["module"], "ModB")
+            dstate.leases.clear()
+
+            # Two failed attempts on ModB by claude-sonnet-5-5 block a 3rd attempt by Claude Sonnet 5.5
+            # (and Claude Sonnet 5.5 already verified ModA, so Claude Sonnet 5.5 gets 404!),
+            # while gemini-4-hydrogen still gets ModB's 3rd Tier-0 slot!
+            for idx in range(2):
+                st.record_attempt({
+                    "project_commit": DummyProj.commit, "package": "eth", "module": "ModB", "module_sha256": "b" * 64,
+                    "sample": idx + 1, "reformalize_sample": 1, "context_mode": "signatures",
+                    "informalizer": "anthropic/claude-sonnet-5-5", "reformalizer": "deepseek/deepseek-v4.1-flash-1017",
+                    "account_sha256": f"{idx + 2}" * 64, "context_sha256": "c" * 64, "rebuild_sha256": "r" * 64,
+                    "judgment_key": "j" * 32, "outcomes": {"correct": 0, "wrong": 1, "not_decided": 0},
+                    "verified": False,
+                })
+            c_sonnet_blocked, _ = dstate.lease_next(ip_hash="ip2", package="eth", informalizer_model="Claude Sonnet 5.5")
+            self.assertEqual(c_sonnet_blocked, 404)
+
+            c_gem_tier0, l_gem0 = dstate.lease_next(
+                ip_hash="ip3", package="eth", informalizer_model="google/gemini-4-hydrogen"
+            )
+            self.assertEqual(c_gem_tier0, 200)
+            self.assertEqual(l_gem0["module"], "ModB")
+            dstate.leases.clear()
+
+            # Gemini verifies ModB -> now BOTH ModA (by claude) and ModB (by gemini) have 1 verified model (Tier 1!).
+            st.record_attempt({
+                "project_commit": DummyProj.commit, "package": "eth", "module": "ModB", "module_sha256": "b" * 64,
+                "sample": 3, "reformalize_sample": 1, "context_mode": "signatures",
+                "informalizer": "google/gemini-4-hydrogen", "reformalizer": "deepseek/deepseek-v4.1-flash-1017",
+                "account_sha256": "4" * 64, "context_sha256": "c" * 64, "rebuild_sha256": "r" * 64,
+                "judgment_key": "j" * 32, "outcomes": {"correct": 1, "wrong": 0, "not_decided": 0},
+                "verified": True,
+            })
+
+            # Claude Sonnet 5.5 already verified ModA AND already has model_attempts > 0 on ModB -> 404!
+            self.assertEqual(
+                dstate.lease_next(ip_hash="ip2", package="eth", informalizer_model="Claude Sonnet 5.5")[0],
+                404,
+            )
+            # Gemini already verified ModB, so Tier 1 gives Gemini ModA for a 2nd-model cross-check!
+            c_gem_t1, l_gem_t1 = dstate.lease_next(
+                ip_hash="ip3", package="eth", informalizer_model="google/gemini-4-hydrogen"
+            )
+            self.assertEqual(c_gem_t1, 200)
+            self.assertEqual(l_gem_t1["module"], "ModA")
+            dstate.leases.clear()
+
+            # Record 2nd and 3rd verified models on ModA (gemini-4-hydrogen and gpt-6.2-astra)
+            for idx, m_id in enumerate(("google/gemini-4-hydrogen", "openai/gpt-6.2-astra"), start=5):
+                st.record_attempt({
+                    "project_commit": DummyProj.commit, "package": "eth", "module": "ModA", "module_sha256": "a" * 64,
+                    "sample": idx, "reformalize_sample": 1, "context_mode": "signatures",
+                    "informalizer": m_id, "reformalizer": "deepseek/deepseek-v4.1-flash-1017",
+                    "account_sha256": f"{idx}" * 64, "context_sha256": "c" * 64, "rebuild_sha256": "r" * 64,
+                    "judgment_key": "j" * 32, "outcomes": {"correct": 1, "wrong": 0, "not_decided": 0},
+                    "verified": True,
+                })
+            # ModA now has 3 verified models (capped!), while ModB has 1 verified model (gemini).
+            # A 4th model (mistral-large-4) skips ModA (vcount=3 == max) and receives ModB (vcount=1)!
+            c_m4, l_m4 = dstate.lease_next(ip_hash="ip4", package="eth", informalizer_model="mistral-large-4")
+            self.assertEqual(c_m4, 200)
+            self.assertEqual(l_m4["module"], "ModB")
+            dstate.leases.clear()
+
+            # Once ModB also reaches 3 verified models, even a brand-new 5th model gets 404!
+            for idx, m_id in enumerate(("openai/gpt-6.2-astra", "mistral-large-4"), start=7):
+                st.record_attempt({
+                    "project_commit": DummyProj.commit, "package": "eth", "module": "ModB", "module_sha256": "b" * 64,
+                    "sample": idx, "reformalize_sample": 1, "context_mode": "signatures",
+                    "informalizer": m_id, "reformalizer": "deepseek/deepseek-v4.1-flash-1017",
+                    "account_sha256": f"{idx}" * 64, "context_sha256": "c" * 64, "rebuild_sha256": "r" * 64,
+                    "judgment_key": "j" * 32, "outcomes": {"correct": 1, "wrong": 0, "not_decided": 0},
+                    "verified": True,
+                })
+            self.assertEqual(
+                dstate.lease_next(ip_hash="ip5", package="eth", informalizer_model="qwen-3-max")[0],
+                404,
+            )
+
+    def test_desk_model_binding_and_tier1_cap_and_ordering(self):
+        from dragoman import desk, store
+
+        with tempfile.TemporaryDirectory() as tmp:
+            proj_root = Path(tmp) / "proj"
+            proj_root.mkdir()
+            prep = {}
+            for m in ("ModA", "ModB"):
+                (proj_root / f"{m}.lean").write_text(f"theorem {m}_thm : True := trivial\n", encoding="utf-8")
+                in_dir = Path(tmp) / f"in_{m}"
+                in_dir.mkdir()
+                (in_dir / "declarations.txt").write_text(f"D1. {m}.thm (theorem)\n", encoding="utf-8")
+                (in_dir / "context.txt").write_text("", encoding="utf-8")
+                (in_dir / "source.txt").write_text("theorem thm : True := trivial\n", encoding="utf-8")
+                tpath = Path(tmp) / f"targets_{m}.json"
+                tpath.write_text(
+                    json.dumps({"targets": [{"name": f"{m}.thm", "kind": "theorem"}]}), encoding="utf-8"
+                )
+                prep[m] = {
+                    "module": m,
+                    "path": f"{m}.lean",
+                    "sha256": ("a" if m == "ModA" else "b") * 64,
+                    "targets_count": 1,
+                    "targets_path": str(tpath),
+                    "inputs_dir": str(in_dir),
+                    "harness_build_dir": os.path.join(tmp, "hb"),
+                    "context_lean_path": os.path.join(tmp, f"ctx_{m}.lean"),
+                }
+
+            class DummyProj:
+                name = "eth"
+                root = str(proj_root)
+                commit = "f" * 40
+                lean_version = "v4.33.1"
+                mathlib_rev = "0df444a360ea"
+
+            st = store.Store(os.path.join(tmp, "store"))
+            dstate = desk.DeskState(
+                project=DummyProj(), tc_dir=tmp, tools_dir=tmp, landrun=os.devnull, work_dir=tmp,
+                prepared_map=prep, ordered_modules=["ModA", "ModB"], st=st, client_obj=None,
+                reformalizer="deepseek/deepseek-v4.1-flash-1017", origin_secret="sec",
+                expected_package="eth", max_attempts_per_module=3, max_verified_models_per_module=3,
+                min_account_bytes=30,
+            )
+
+            # P1-1: Model bait-and-switch between lease_next ("model-b") and prescreen_and_enqueue ("model-a") -> 401
+            c_l, lease_b = dstate.lease_next(ip_hash="ip1", package="eth", informalizer_model="vendor/model-b")
+            self.assertEqual(c_l, 200)
+            mod_leased = lease_b["module"]
+            valid_md = f"# Setting\n\nSection D1 establishes `{mod_leased}.thm` via direct computation.\n"
+            c_bait, err_bait = dstate.prescreen_and_enqueue({
+                "lease_id": lease_b["lease_id"],
+                "ip_hash": "ip1",
+                "package": "eth",
+                "module": mod_leased,
+                "informalizer_model": "model-a",
+                "account_markdown": valid_md,
+            })
+            self.assertEqual(c_bait, 401)
+            self.assertIn("informalizer_model", err_bait["error"])
+            # Lease was NOT consumed by the 401 mismatch, so submitting with matching normalized model succeeds
+            c_ok, sub_ok = dstate.prescreen_and_enqueue({
+                "lease_id": lease_b["lease_id"],
+                "ip_hash": "ip1",
+                "package": "eth",
+                "module": mod_leased,
+                "informalizer_model": "openrouter/vendor/Model B",
+                "account_markdown": valid_md,
+            })
+            self.assertEqual(c_ok, 202)
+            self.assertEqual(sub_ok["status"], "queued")
+            dstate.submissions.clear()
+            dstate.work_queue.get_nowait()
+
+            # P1-2: Tier-1 least-attempted ordering & unverified cap across models
+            # ModA: 1 verified (model-1) + 2 failed (model-2, model-3) -> vcount=1, unverified=2
+            # ModB: 1 verified (model-4) + 0 failed -> vcount=1, unverified=0
+            def rec(mod, model, verified, idx):
+                st.record_attempt({
+                    "project_commit": DummyProj.commit, "package": "eth", "module": mod,
+                    "module_sha256": ("a" if mod == "ModA" else "b") * 64,
+                    "sample": idx, "reformalize_sample": 1, "context_mode": "signatures",
+                    "informalizer": model, "reformalizer": "deepseek/deepseek-v4.1-flash-1017",
+                    "account_sha256": f"{idx:064d}", "context_sha256": "c" * 64, "rebuild_sha256": "r" * 64,
+                    "judgment_key": "j" * 32,
+                    "outcomes": {"correct": 1 if verified else 0, "wrong": 0 if verified else 1, "not_decided": 0},
+                    "verified": verified,
+                })
+
+            rec("ModA", "model-1", True, 1)
+            rec("ModA", "model-2", False, 2)
+            rec("ModA", "model-3", False, 3)
+            rec("ModB", "model-4", True, 4)
+
+            # Least-attempted ordering: model-5 must get ModB (unverified=0) before ModA (unverified=2)
+            c_ord, l_ord = dstate.lease_next(ip_hash="ip2", package="eth", informalizer_model="model-5")
+            self.assertEqual(c_ord, 200)
+            self.assertEqual(l_ord["module"], "ModB")
+            dstate.leases.clear()
+
+            # Now ModA receives a 3rd failed attempt (total_attempts=4, len(vset)=1 -> unverified=3 == cap),
+            # and ModB receives a 2nd verification (vcount=2, unverified=0).
+            rec("ModA", "model-5", False, 5)
+            rec("ModB", "model-5", True, 6)
+
+            # model-6 must skip ModA (vcount=1 but unverified == max_attempts_per_module) and get ModB (vcount=2)
+            c_skip, l_skip = dstate.lease_next(ip_hash="ip3", package="eth", informalizer_model="model-6")
+            self.assertEqual(c_skip, 200)
+            self.assertEqual(l_skip["module"], "ModB")
+
+            # While ModB is leased to ip3/model-6, model-7 sees ModB as busy+eligible -> 429,
+            # whereas model-5 already verified ModB and failed ModA (and ModA is capped) -> 404.
+            self.assertEqual(
+                dstate.lease_next(ip_hash="ip4", package="eth", informalizer_model="model-7")[0], 429
+            )
+            dstate.leases.clear()
+            rec("ModB", "model-6", True, 7)  # ModB now at vcount=3 == max_verified_models_per_module
+            # ModA is still at vcount=1, unverified=3 (capped!), so brand-new model-7 gets 404!
+            self.assertEqual(
+                dstate.lease_next(ip_hash="ip4", package="eth", informalizer_model="model-7")[0], 404
+            )
+
+    def test_desk_rejects_duplicate_slug_and_shared_paths(self):
+        from unittest import mock
+        from dragoman import cli, desk, project, store
+
+        with tempfile.TemporaryDirectory() as tmp:
+            def make_min_pkg(name):
+                base = Path(tmp) / name
+                proj_dir = base / "proj"
+                proj_dir.mkdir(parents=True)
+                (proj_dir / "lean-toolchain").write_text("leanprover/lean4:v4.33.1\n", encoding="utf-8")
+                (proj_dir / "lakefile.toml").write_text(
+                    f'name = "{name}"\n[[lean_lib]]\nname = "ModA"\nroots = ["ModA"]\n',
+                    encoding="utf-8",
+                )
+                (proj_dir / "ModA.lean").write_text("theorem t : True := trivial\n", encoding="utf-8")
+                subprocess.run(["git", "init", "-q", str(proj_dir)], check=True)
+                subprocess.run(["git", "-C", str(proj_dir), "config", "user.name", "dial481"], check=True)
+                subprocess.run(
+                    ["git", "-C", str(proj_dir), "config", "user.email", "248182468+dial481@users.noreply.github.com"],
+                    check=True,
+                )
+                subprocess.run(["git", "-C", str(proj_dir), "add", "-A"], check=True)
+                subprocess.run(["git", "-C", str(proj_dir), "commit", "-q", "-m", "init"], check=True)
+
+                prep_dir = base / "prep"
+                (prep_dir / "targets").mkdir(parents=True)
+                (prep_dir / "inputs" / "ModA").mkdir(parents=True)
+                (prep_dir / "harness" / "RoundTrip" / "Context").mkdir(parents=True)
+                (prep_dir / "targets" / "ModA.json").write_text(
+                    json.dumps({"sha256": "a" * 64, "targets": [], "private": []}), encoding="utf-8"
+                )
+                (prep_dir / "inputs.json").write_text(json.dumps({"ModA": {}}), encoding="utf-8")
+                (prep_dir / "harness-files.json").write_text(json.dumps({"ModA": {}}), encoding="utf-8")
+                work_dir = base / "work"
+                work_dir.mkdir(parents=True)
+                store_dir = base / "store"
+                return {
+                    "proj": project.Project(str(proj_dir)),
+                    "proj_dir": str(proj_dir),
+                    "prep_dir": str(prep_dir),
+                    "work_dir": str(work_dir),
+                    "store_dir": str(store_dir),
+                    "tc_dir": str(base / "tc"),
+                    "tools_dir": str(base / "tools"),
+                }
+
+            p1 = make_min_pkg("pkg1")
+            p2 = make_min_pkg("pkg2")
+
+            # Duplicate slug in list-form --packages-config
+            dup_slug_cfg = Path(tmp) / "dup_slug.json"
+            dup_slug_cfg.write_text(json.dumps([
+                {"slug": "eth", "project": p1["proj_dir"], "prepared_dir": p1["prep_dir"],
+                 "work": p1["work_dir"], "store": p1["store_dir"]},
+                {"slug": "eth", "project": p2["proj_dir"], "prepared_dir": p2["prep_dir"],
+                 "work": p2["work_dir"], "store": p2["store_dir"]},
+            ]), encoding="utf-8")
+            with mock.patch("dragoman.cli.ensure_tools", return_value=(p1["tc_dir"], p1["tools_dir"])):
+                with self.assertRaises(project.ProjectError):
+                    cli._load_extra_packages_config(str(dup_slug_cfg))
+
+            # Shared work realpath via symlink in --packages-config
+            work_link = Path(tmp) / "pkg2_work_link"
+            work_link.symlink_to(p1["work_dir"])
+            shared_work_cfg = Path(tmp) / "shared_work.json"
+            shared_work_cfg.write_text(json.dumps({
+                "pkg-a": {"project": p1["proj_dir"], "prepared_dir": p1["prep_dir"],
+                          "work": p1["work_dir"], "store": p1["store_dir"]},
+                "pkg-b": {"project": p2["proj_dir"], "prepared_dir": p2["prep_dir"],
+                          "work": str(work_link), "store": p2["store_dir"]},
+            }), encoding="utf-8")
+            with mock.patch("dragoman.cli.ensure_tools", return_value=(p1["tc_dir"], p1["tools_dir"])):
+                with self.assertRaises(project.ProjectError):
+                    cli._load_extra_packages_config(str(shared_work_cfg))
+
+            # Shared store realpath in --packages-config
+            store_link = Path(tmp) / "pkg2_store_link"
+            Path(p1["store_dir"]).mkdir(parents=True, exist_ok=True)
+            store_link.symlink_to(p1["store_dir"])
+            shared_store_cfg = Path(tmp) / "shared_store.json"
+            shared_store_cfg.write_text(json.dumps({
+                "pkg-a": {"project": p1["proj_dir"], "prepared_dir": p1["prep_dir"],
+                          "work": p1["work_dir"], "store": p1["store_dir"]},
+                "pkg-b": {"project": p2["proj_dir"], "prepared_dir": p2["prep_dir"],
+                          "work": p2["work_dir"], "store": str(store_link)},
+            }), encoding="utf-8")
+            with mock.patch("dragoman.cli.ensure_tools", return_value=(p1["tc_dir"], p1["tools_dir"])):
+                with self.assertRaises(project.ProjectError):
+                    cli._load_extra_packages_config(str(shared_store_cfg))
+
+            # DeskState.__init__ rejects duplicate slug, shared work_dir, or shared store.root against primary
+            st1 = store.Store(p1["store_dir"])
+            st2 = store.Store(p2["store_dir"])
+            st1_alias = store.Store(str(store_link))
+            common_kw = dict(
+                project=p1["proj"], tc_dir=p1["tc_dir"], tools_dir=p1["tools_dir"],
+                landrun=os.devnull, work_dir=p1["work_dir"], prepared_map={},
+                ordered_modules=[], st=st1, client_obj=None,
+                reformalizer="deepseek/deepseek-v4.1-flash-1017", origin_secret="sec",
+                expected_package="primary-pkg",
+            )
+            with self.assertRaises(project.ProjectError):
+                desk.DeskState(**common_kw, extra_packages={
+                    "primary-pkg": {"project": p2["proj"], "prepared_map": {}, "ordered_modules": [],
+                                    "work_dir": p2["work_dir"], "store": st2}
+                })
+            with self.assertRaises(project.ProjectError):
+                desk.DeskState(**common_kw, extra_packages={
+                    "other-pkg": {"project": p2["proj"], "prepared_map": {}, "ordered_modules": [],
+                                  "work_dir": str(work_link), "store": st2}
+                })
+            with self.assertRaises(project.ProjectError):
+                desk.DeskState(**common_kw, extra_packages={
+                    "other-pkg": {"project": p2["proj"], "prepared_map": {}, "ordered_modules": [],
+                                  "work_dir": p2["work_dir"], "store": st1_alias}
+                })
 
 
 if __name__ == "__main__":
