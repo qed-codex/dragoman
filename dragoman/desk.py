@@ -18,6 +18,7 @@ from . import client, grade, inputs, metrics, pipeline, prompts, store
 from .project import require
 
 MAX_TRACKED_ENTRIES = 10000
+MAX_POST_BODY_BYTES = 262144
 FENCE_RE = re.compile(r"^[ \t]{0,3}(?:```|~~~)", re.M)
 
 
@@ -763,7 +764,7 @@ def make_handler(desk_state: DeskState):
             except ValueError:
                 self._send_json(400, {"error": "Invalid Content-Length."})
                 return
-            if length <= 0 or length > 160000:
+            if length <= 0 or length > MAX_POST_BODY_BYTES:
                 self._send_json(413, {"error": "Payload size out of bounds."})
                 return
             try:

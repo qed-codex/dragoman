@@ -289,6 +289,139 @@ class StoreInvalidationAndExportTests(unittest.TestCase):
             self.assertFalse(s2["Top"]["verified"])
             self.assertTrue(s2["Top"]["attempts"][0]["invalidated"])
 
+    def test_store_and_client_world_readable_modes_under_restrictive_umask(self):
+        import stat
+        with tempfile.TemporaryDirectory() as tmp:
+            old_umask = os.umask(0o077)
+            try:
+                st = store.Store(os.path.join(tmp, "store"))
+                sha = st.put_blob("blob content")
+                blob_path = Path(st.blobs_dir, sha[:2], sha)
+                self.assertEqual(stat.S_IMODE(blob_path.stat().st_mode), 0o644)
+
+                st.put_account("acc_key_1", {"module": "ModA", "account_sha256": sha})
+                acc_path = Path(st.accounts_dir, "acc_key_1.json")
+                self.assertEqual(stat.S_IMODE(acc_path.stat().st_mode), 0o644)
+
+                st.put_judgment("judg_key_1", {
+                    "admitted": True, "failure_code": None, "kernel_rejected": [], "declarations": [],
+                })
+                judg_path = Path(st.judgments_dir, "judg_key_1.json")
+                self.assertEqual(stat.S_IMODE(judg_path.stat().st_mode), 0o644)
+
+                st.record_attempt({"module": "ModA", "account_sha256": sha})
+                self.assertEqual(stat.S_IMODE(Path(st.attempts_path).stat().st_mode), 0o644)
+
+                st.record_review(account_sha256=sha, module="ModA", reviewer="dial481", verdict="approved")
+                self.assertEqual(stat.S_IMODE(Path(st.reviews_path).stat().st_mode), 0o644)
+
+                ledger_file = Path(tmp) / "call_row.json"
+                client.durable_write(ledger_file, {"state": "complete", "cost_usd": "0"})
+                self.assertEqual(stat.S_IMODE(ledger_file.stat().st_mode), 0o644)
+            finally:
+                os.umask(old_umask)
+
+    def test_multi_writer_export_qed_codex(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            st = store.Store(os.path.join(tmp, "store"))
+            commit = "commit_multi"
+            msha_a = "m_hash_a"
+            msha_b = "m_hash_b"
+            grev = "rev_1"
+            gset = store.default_grader_settings()
+            ctx = st.put_blob("")
+
+            def mk_decls(mod, rsha, statuses):
+                out = []
+                for idx, ok in enumerate(statuses, start=1):
+                    out.append({
+                        "name": f"{mod}.d{idx}",
+                        "kind": "theorem",
+                        "outcome": "correct" if ok else "wrong",
+                        "statement_pass": ok,
+                        "kernel_pass": ok,
+                        "full_pass": ok,
+                        "rebuild_sha256": rsha,
+                    })
+                return out
+
+            def add_attempt(mod, msha, model, sample, statuses, account_text):
+                asha = st.put_blob(account_text)
+                rsha = st.put_blob(f"-- {mod} {model} {sample}\n")
+                jk = store.judgment_key(commit, msha, rsha, grev, gset)
+                correct_cnt = sum(1 for x in statuses if x)
+                wrong_cnt = len(statuses) - correct_cnt
+                all_ok = wrong_cnt == 0
+                st.put_judgment(jk, {
+                    "project_commit": commit, "module": mod, "module_sha256": msha,
+                    "rebuild_sha256": rsha, "grader_revision": grev, "grader_settings": gset,
+                    "admitted": True, "failure_code": None if all_ok else "E6", "kernel_rejected": [],
+                    "outcomes": {"correct": correct_cnt, "wrong": wrong_cnt, "not_decided": 0},
+                    "declarations": mk_decls(mod, rsha, statuses),
+                })
+                st.record_attempt({
+                    "project_commit": commit, "module": mod, "module_sha256": msha,
+                    "sample": sample, "reformalize_sample": 1, "context_mode": "signatures",
+                    "informalizer": model, "reformalizer": "reader-m",
+                    "account_sha256": asha, "context_sha256": ctx, "rebuild_sha256": rsha,
+                    "gate": {"admissible": True}, "judgment_key": jk,
+                    "outcomes": {"correct": correct_cnt, "wrong": wrong_cnt, "not_decided": 0},
+                    "verified": all_ok,
+                })
+                return asha
+
+            # ModA: model-1 has 2 verified attempts (should export only 1st), model-2 has 1 verified attempt.
+            a1_1 = add_attempt("ModA", msha_a, "anthropic/claude-sonnet-5-5", 1, [True, True], "# Setting\n\nModel 1 v1.\n")
+            add_attempt("ModA", msha_a, "Claude Sonnet 5.5", 2, [True, True], "# Setting\n\nModel 1 v2.\n")
+            a2 = add_attempt("ModA", msha_a, "google/gemini-4-hydrogen", 1, [True, True], "# Setting\n\nModel 2 v1.\n")
+
+            out_strict = os.path.join(tmp, "export_multi_strict")
+            b_strict = st.export_qed_codex(
+                out_strict, project_commit=commit, grader_rev=grev, grader_settings=gset,
+                module_hashes={"ModA": msha_a}, only_fully_verified=True,
+            )
+            self.assertEqual(b_strict["headline"]["modules_exported"], 1)
+            self.assertEqual(b_strict["headline"]["accounts_exported"], 2)
+            self.assertEqual(b_strict["headline"]["modules_fully_verified"], 1)
+            self.assertEqual(b_strict["headline"]["declarations_verified"], 2)
+            self.assertEqual(b_strict["headline"]["declarations_total"], 2)
+            self.assertEqual(len(b_strict["modules"]), 2)
+            self.assertEqual(b_strict["modules"][0]["account_path"], "modules/ModA.md")
+            self.assertEqual(b_strict["modules"][0]["account_sha256"], a1_1)
+            self.assertEqual(b_strict["modules"][1]["account_path"], "modules/ModA--gemini-4-hydrogen.md")
+            self.assertEqual(b_strict["modules"][1]["account_sha256"], a2)
+            self.assertTrue((Path(out_strict) / "modules" / "ModA.md").is_file())
+            self.assertTrue((Path(out_strict) / "modules" / "ModA.json").is_file())
+            self.assertTrue((Path(out_strict) / "modules" / "ModA--gemini-4-hydrogen.md").is_file())
+            self.assertTrue((Path(out_strict) / "modules" / "ModA--gemini-4-hydrogen.json").is_file())
+
+            # all_models=False preserves single-winner output
+            out_single = os.path.join(tmp, "export_single")
+            b_single = st.export_qed_codex(
+                out_single, project_commit=commit, grader_rev=grev, grader_settings=gset,
+                module_hashes={"ModA": msha_a}, only_fully_verified=True, all_models=False,
+            )
+            self.assertEqual(b_single["headline"]["modules_exported"], 1)
+            self.assertEqual(b_single["headline"]["accounts_exported"], 1)
+            self.assertEqual(len(b_single["modules"]), 1)
+
+            # Partial export: ModB has model-a (1/2), model-b (1/2), model-c (0/2) -> exports 2 accounts for 1 module
+            add_attempt("ModB", msha_b, "vendor/model-a", 1, [True, False], "# Setting\n\nModB A.\n")
+            add_attempt("ModB", msha_b, "vendor/model-b", 1, [False, True], "# Setting\n\nModB B.\n")
+            add_attempt("ModB", msha_b, "vendor/model-c", 1, [False, False], "# Setting\n\nModB C.\n")
+            out_part = os.path.join(tmp, "export_multi_part")
+            b_part = st.export_qed_codex(
+                out_part, project_commit=commit, grader_rev=grev, grader_settings=gset,
+                module_hashes={"ModB": msha_b}, only_fully_verified=False,
+            )
+            self.assertEqual(b_part["headline"]["modules_exported"], 1)
+            self.assertEqual(b_part["headline"]["accounts_exported"], 2)
+            self.assertEqual(b_part["headline"]["declarations_verified"], 1)
+            self.assertEqual(b_part["headline"]["declarations_total"], 2)
+            self.assertTrue((Path(out_part) / "modules" / "ModB.md").is_file())
+            self.assertTrue((Path(out_part) / "modules" / "ModB--model-b.md").is_file())
+            self.assertFalse((Path(out_part) / "modules" / "ModB--model-c.md").exists())
+
 
 class ClientCapAndPrivacyTests(unittest.TestCase):
     def test_cap_blocks_before_opening_request_and_retains_in_flight(self):
@@ -1247,6 +1380,189 @@ class DeskWorkerTests(unittest.TestCase):
                     "other-pkg": {"project": p2["proj"], "prepared_map": {}, "ordered_modules": [],
                                   "work_dir": p2["work_dir"], "store": st1_alias}
                 })
+
+    def test_desk_cli_secret_file_and_modules_file(self):
+        from unittest import mock
+        from dragoman import cli
+
+        parser = cli.build_parser()
+        ns = parser.parse_args([
+            "desk", "--project", "proj", "--work", "work", "--store", "store",
+            "--landrun", "landrun", "--cap", "1.50",
+            "--secret-file", "desk.secret", "--modules-file", "mods.txt",
+        ])
+        self.assertEqual(ns.secret_file, "desk.secret")
+        self.assertEqual(ns.modules_file, "mods.txt")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            proj_dir = Path(tmp) / "proj"
+            proj_dir.mkdir()
+            (proj_dir / "lean-toolchain").write_text("leanprover/lean4:v4.33.1\n", encoding="utf-8")
+            (proj_dir / "lakefile.toml").write_text(
+                'name = "demo"\n[[lean_lib]]\nname = "ModA"\nroots = ["ModA"]\n'
+                '[[lean_lib]]\nname = "ModB"\nroots = ["ModB"]\n',
+                encoding="utf-8",
+            )
+            (proj_dir / "ModA.lean").write_text("theorem a : True := trivial\n", encoding="utf-8")
+            (proj_dir / "ModB.lean").write_text("theorem b : True := trivial\n", encoding="utf-8")
+            subprocess.run(["git", "init", "-q", str(proj_dir)], check=True)
+            subprocess.run(["git", "-C", str(proj_dir), "config", "user.name", "dial481"], check=True)
+            subprocess.run(
+                ["git", "-C", str(proj_dir), "config", "user.email", "248182468+dial481@users.noreply.github.com"],
+                check=True,
+            )
+            subprocess.run(["git", "-C", str(proj_dir), "add", "-A"], check=True)
+            subprocess.run(["git", "-C", str(proj_dir), "commit", "-q", "-m", "init"], check=True)
+
+            models_path = Path(tmp) / "models.json"
+            models_path.write_text(json.dumps({
+                "deepseek/deepseek-v4.1-flash-1017": {
+                    "api": "openai-compatible",
+                    "endpoint": "http://127.0.0.1:9999/v1/chat/completions",
+                    "key_env": "DUMMY_KEY",
+                    "max_input_tokens": 8192,
+                    "max_output_tokens": 4096,
+                    "input_usd_per_million": "0.10",
+                    "output_usd_per_million": "0.20",
+                }
+            }), encoding="utf-8")
+            creds_path = Path(tmp) / "creds.json"
+            creds_path.write_text(json.dumps({"DUMMY_KEY": "dummy"}), encoding="utf-8")
+            sec_path = Path(tmp) / "origin.secret"
+            sec_path.write_text("  bearer-secret-from-file \n", encoding="utf-8")
+            mods_path = Path(tmp) / "modules.txt"
+            mods_path.write_text("# selected modules\nModB\n", encoding="utf-8")
+
+            captured = {}
+
+            class DummySrv:
+                def serve_forever(self):
+                    return None
+
+            def fake_serve(dstate, host="127.0.0.1", port=8815):
+                captured["dstate"] = dstate
+                return DummySrv()
+
+            work_dir = Path(tmp) / "work"
+            store_dir = Path(tmp) / "store"
+            fake_prep = {"ModB": {"module": "ModB", "path": "ModB.lean", "sha256": "b" * 64, "targets_count": 1}}
+
+            with mock.patch("dragoman.cli.ensure_tools", return_value=(str(work_dir / "tc"), str(work_dir / "tools"))), \
+                 mock.patch("dragoman.cli.prepare_modules", return_value=fake_prep) as m_prep, \
+                 mock.patch("dragoman.desk.serve_desk", side_effect=fake_serve):
+                rc = cli.main([
+                    "desk", "--project", str(proj_dir), "--work", str(work_dir), "--store", str(store_dir),
+                    "--landrun", os.devnull, "--cap", "2.00",
+                    "--models-config", str(models_path), "--credentials", str(creds_path),
+                    "--secret-file", str(sec_path), "--modules-file", str(mods_path),
+                ])
+            self.assertEqual(rc, 0)
+            self.assertEqual(m_prep.call_args[0][4], ["ModB"])
+            self.assertEqual(captured["dstate"].origin_secret, "bearer-secret-from-file")
+            self.assertEqual(captured["dstate"].ordered_modules, ["ModB"])
+
+            empty_sec = Path(tmp) / "empty.secret"
+            empty_sec.write_text("   \n", encoding="utf-8")
+            with mock.patch("dragoman.cli.ensure_tools", return_value=(str(work_dir / "tc"), str(work_dir / "tools"))), \
+                 mock.patch("dragoman.cli.prepare_modules", return_value=fake_prep):
+                with self.assertRaises(project.ProjectError):
+                    cli.main([
+                        "desk", "--project", str(proj_dir), "--work", str(work_dir), "--store", str(store_dir),
+                        "--landrun", os.devnull, "--cap", "2.00",
+                        "--models-config", str(models_path), "--credentials", str(creds_path),
+                        "--secret-file", str(empty_sec), "--modules-file", str(mods_path),
+                    ])
+
+    def test_desk_http_post_body_ceiling_262144(self):
+        import http.server
+        import threading
+        import urllib.error
+        import urllib.request
+        from dragoman import desk
+
+        with tempfile.TemporaryDirectory() as tmp:
+            proj_root = Path(tmp) / "proj"
+            proj_root.mkdir()
+            (proj_root / "ModA.lean").write_text("theorem foo : True := trivial\n", encoding="utf-8")
+            in_dir = Path(tmp) / "in_ModA"
+            in_dir.mkdir()
+            (in_dir / "declarations.txt").write_text("D1. ModA.foo (theorem)\n", encoding="utf-8")
+            (in_dir / "context.txt").write_text("", encoding="utf-8")
+            (in_dir / "source.txt").write_text("theorem foo : True := trivial\n", encoding="utf-8")
+            tpath = Path(tmp) / "targets_ModA.json"
+            tpath.write_text(json.dumps({"targets": [{"name": "ModA.foo", "kind": "theorem"}]}), encoding="utf-8")
+
+            class DummyProj:
+                name = "riemann-hypothesis"
+                root = str(proj_root)
+                commit = "4" * 40
+                lean_version = "v4.33.1"
+                mathlib_rev = "0df444a360ea"
+
+            st = store.Store(os.path.join(tmp, "store"))
+            prep = {
+                "ModA": {
+                    "module": "ModA",
+                    "path": "ModA.lean",
+                    "sha256": "a" * 64,
+                    "targets_count": 1,
+                    "targets_path": str(tpath),
+                    "inputs_dir": str(in_dir),
+                    "harness_build_dir": os.path.join(tmp, "hb"),
+                    "context_lean_path": os.path.join(tmp, "ctx.lean"),
+                }
+            }
+            dstate = desk.DeskState(
+                project=DummyProj(), tc_dir=tmp, tools_dir=tmp, landrun=tmp, work_dir=tmp,
+                prepared_map=prep, ordered_modules=["ModA"], st=st, client_obj=None,
+                reformalizer="deepseek/deepseek-v4.1-flash-1017", origin_secret="sec",
+            )
+            code_l, lease = dstate.lease_next(
+                ip_hash="ip1", package="riemann-hypothesis", informalizer_model="claude-opus-5-5"
+            )
+            self.assertEqual(code_l, 200)
+
+            # Valid <=131072-byte Markdown whose JSON-escaped body exceeds 160000 bytes (e.g. ~180 KiB)
+            md_body = "# Setting\n\nSection D1 states `ModA.foo`.\n" + ("\\\\\n" * 30000)
+            self.assertLessEqual(len(md_body.encode("utf-8")), 131072)
+            payload_bytes = json.dumps({
+                "lease_id": lease["lease_id"],
+                "ip_hash": "ip1",
+                "package": "riemann-hypothesis",
+                "module": "ModA",
+                "informalizer_model": "claude-opus-5-5",
+                "account_markdown": md_body,
+            }).encode("utf-8")
+            self.assertGreater(len(payload_bytes), 160000)
+            self.assertLessEqual(len(payload_bytes), desk.MAX_POST_BODY_BYTES)
+
+            srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), desk.make_handler(dstate))
+            t = threading.Thread(target=srv.serve_forever, daemon=True)
+            t.start()
+            try:
+                req_ok = urllib.request.Request(
+                    f"http://127.0.0.1:{srv.server_address[1]}/internal/submit",
+                    data=payload_bytes,
+                    headers={"Authorization": "Bearer sec", "Content-Type": "application/json"},
+                    method="POST",
+                )
+                with urllib.request.urlopen(req_ok, timeout=5) as resp:
+                    self.assertEqual(resp.status, 202)
+
+                oversized = b'{"pad":"' + (b"a" * desk.MAX_POST_BODY_BYTES) + b'"}'
+                self.assertGreater(len(oversized), desk.MAX_POST_BODY_BYTES)
+                req_big = urllib.request.Request(
+                    f"http://127.0.0.1:{srv.server_address[1]}/internal/submit",
+                    data=oversized,
+                    headers={"Authorization": "Bearer sec", "Content-Type": "application/json"},
+                    method="POST",
+                )
+                with self.assertRaises(urllib.error.HTTPError) as herr:
+                    urllib.request.urlopen(req_big, timeout=5)
+                self.assertEqual(herr.exception.code, 413)
+            finally:
+                srv.shutdown()
+                srv.server_close()
 
 
 if __name__ == "__main__":

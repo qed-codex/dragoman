@@ -3,7 +3,9 @@
 import hashlib
 import json
 import os
+import re
 import tempfile
+import unicodedata
 from contextlib import contextmanager
 
 from .grade import DEFEQ_HEARTBEATS, EQUIV_ATTEMPTS, EQUIV_TIMEOUT, grade_candidates, grader_version, sha256_bytes
@@ -53,6 +55,16 @@ def judgment_key(project_commit, module_sha256, rebuild_sha256, grader_rev, grad
     return hashlib.sha256(canonical_json(payload).encode("utf-8")).hexdigest()[:32]
 
 
+def _model_slug(informalizer):
+    if not isinstance(informalizer, str):
+        return "unknown"
+    s = unicodedata.normalize("NFKC", informalizer).strip().lower()
+    s = re.sub(r"/+", "/", s).strip("/")
+    if "/" in s:
+        s = s.rsplit("/", 1)[-1]
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-") or "unknown"
+
+
 def _atomic_write_json(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=os.path.dirname(path), mode="w", encoding="utf-8", delete=False) as f:
@@ -61,6 +73,7 @@ def _atomic_write_json(path, obj):
         f.write("\n")
         f.flush()
         os.fsync(f.fileno())
+    os.chmod(tmp, 0o644)
     os.replace(tmp, path)
 
 
@@ -133,6 +146,7 @@ class Store:
                 f.write(data)
                 f.flush()
                 os.fsync(f.fileno())
+            os.chmod(tmp, 0o644)
             os.replace(tmp, dst)
         return sha
 
@@ -196,6 +210,10 @@ class Store:
                 f.write(json.dumps(attempt_rec, sort_keys=True, ensure_ascii=False) + "\n")
                 f.flush()
                 os.fsync(f.fileno())
+            try:
+                os.chmod(self.attempts_path, 0o644)
+            except OSError:
+                pass
 
     def all_attempts(self):
         if not os.path.exists(self.attempts_path):
@@ -218,6 +236,10 @@ class Store:
                 f.write(json.dumps(rec, sort_keys=True, ensure_ascii=False) + "\n")
                 f.flush()
                 os.fsync(f.fileno())
+            try:
+                os.chmod(self.reviews_path, 0o644)
+            except OSError:
+                pass
         return rec
 
     def reviews_by_account(self):
@@ -265,10 +287,15 @@ class Store:
         status = {}
         valid_account_hashes_by_mod = {}
 
+        def _attempt_score(att):
+            outc = att["current_judgment"].get("outcomes") or {}
+            return (outc.get("correct", 0), -outc.get("wrong", 0))
+
         for mod in order:
             mod_attempts = evaluated_attempts.get(mod, [])
             best = None
             valid_hashes = set()
+            eligible = []
             for att in mod_attempts:
                 gate_ok = bool((att.get("gate") or {}).get("admissible"))
                 jrec = att["current_judgment"]
@@ -286,6 +313,7 @@ class Store:
                         att["invalidated"] = True
                         att["invalidation_reason"] = "dependency %s verification overturned or changed" % bad_dep
                         continue
+                eligible.append(att)
                 if jrec.get("verified"):
                     valid_hashes.add(att["account_sha256"])
                     if best is None:
@@ -293,26 +321,38 @@ class Store:
             valid_account_hashes_by_mod[mod] = valid_hashes
             # If not verified, pick single attempt with highest `correct` declaration count (never unioning!)
             chosen = best
-            if chosen is None:
-                eligible = [
-                    att for att in mod_attempts
-                    if (att.get("gate") or {}).get("admissible")
-                    and att["current_judgment"] is not None
-                    and not att["invalidated"]
-                ]
-                if eligible:
-                    chosen = max(
-                        eligible,
-                        key=lambda x: (
-                            (x["current_judgment"].get("outcomes") or {}).get("correct", 0),
-                            -(x["current_judgment"].get("outcomes") or {}).get("wrong", 0),
-                        ),
-                    )
+            if chosen is None and eligible:
+                chosen = max(eligible, key=_attempt_score)
+
+            verified_by_model = {}
+            attempts_by_model = {}
+            for att in eligible:
+                mslug = _model_slug(att.get("informalizer"))
+                attempts_by_model.setdefault(mslug, []).append(att)
+                if att["current_judgment"].get("verified") and mslug not in verified_by_model:
+                    verified_by_model[mslug] = att
+
+            verified_attempts = list(verified_by_model.values())
+            partial_best = sorted(
+                (
+                    max(matts, key=_attempt_score)
+                    for mslug, matts in attempts_by_model.items()
+                    if mslug not in verified_by_model
+                ),
+                key=_attempt_score,
+                reverse=True,
+            )
+            if chosen is not None and best is None:
+                partial_best = [chosen] + [a for a in partial_best if a is not chosen]
+            best_attempts_by_model = verified_attempts + partial_best
+
             status[mod] = {
                 "module": mod,
                 "module_sha256": module_hashes[mod],
                 "verified": best is not None,
                 "winning_attempt": chosen,
+                "verified_attempts": verified_attempts,
+                "best_attempts_by_model": best_attempts_by_model,
                 "attempts": mod_attempts,
             }
         return status
@@ -389,7 +429,8 @@ class Store:
         return {"grader_revision": current_rev, "regraded_rebuilds": regraded_count}
 
     def export_qed_codex(self, out_dir, *, project_commit, grader_rev, grader_settings, module_hashes,
-                         import_graph=None, context_mode="signatures", only_fully_verified=True):
+                         import_graph=None, context_mode="signatures", only_fully_verified=True,
+                         all_models=True):
         """Export QC-passing, round-trip-verified accounts in batches for QED Codex (design section 7).
 
         - Stamped with Dragoman provenance, model pair, verified/total counts, grader revision, and rebuild SHA-256.
@@ -410,6 +451,7 @@ class Store:
         reviews_map = self.reviews_by_account()
 
         exported_modules = []
+        modules_exported = 0
         tot_verified = 0
         tot_decls = 0
         tot_undecided = 0
@@ -418,106 +460,126 @@ class Store:
 
         for mod in sorted(statuses):
             st = statuses[mod]
-            att = st["winning_attempt"]
-            if att is None:
-                continue
-            if only_fully_verified and not st["verified"]:
-                continue
-            jrec = att["current_judgment"]
-            decls = jrec.get("declarations", [])
-            # Rule 3A: headline verified counts ONLY outcome == "correct".
-            correct_decls = [
-                {
-                    "name": d["name"],
-                    "kind": d["kind"],
-                    "statement_pass": d["statement_pass"],
-                    "kernel_pass": d["kernel_pass"],
-                    "rebuild_sha256": d["rebuild_sha256"],
-                }
-                for d in decls if d.get("outcome") == "correct"
-            ]
-            undecided_decls = [
-                {
-                    "name": d["name"],
-                    "kind": d["kind"],
-                    "statement_pass": d["statement_pass"],
-                    "kernel_pass": d["kernel_pass"],
-                    "note": d.get("note"),
-                }
-                for d in decls if d.get("outcome") == "not_decided"
-            ]
-            wrong_decls = [
-                {
-                    "name": d["name"],
-                    "kind": d["kind"],
-                    "statement_pass": d["statement_pass"],
-                    "kernel_pass": d["kernel_pass"],
-                    "status": d.get("status"),
-                }
-                for d in decls if d.get("outcome") == "wrong"
-            ]
-            if not only_fully_verified and not correct_decls and decls:
-                continue
+            if only_fully_verified:
+                if not st["verified"]:
+                    continue
+                candidates = st["verified_attempts"] if all_models else (
+                    [st["winning_attempt"]] if st["winning_attempt"] is not None else []
+                )
+            else:
+                raw_cands = st["best_attempts_by_model"] if all_models else [st["winning_attempt"]]
+                candidates = [a for a in raw_cands if a is not None]
 
-            acc_sha = att["account_sha256"]
-            acc_md = self.get_text(acc_sha)
-            rel_mod = mod.replace(".", os.sep)
-            md_path = os.path.join(out_dir, "modules", rel_mod + ".md")
-            meta_path = os.path.join(out_dir, "modules", rel_mod + ".json")
-            os.makedirs(os.path.dirname(md_path), exist_ok=True)
-            with open(md_path, "w", encoding="utf-8") as f:
-                f.write(acc_md)
+            export_idx = 0
+            for att in candidates:
+                jrec = att["current_judgment"]
+                decls = jrec.get("declarations", [])
+                # Rule 3A: headline verified counts ONLY outcome == "correct".
+                correct_decls = [
+                    {
+                        "name": d["name"],
+                        "kind": d["kind"],
+                        "statement_pass": d["statement_pass"],
+                        "kernel_pass": d["kernel_pass"],
+                        "rebuild_sha256": d["rebuild_sha256"],
+                    }
+                    for d in decls if d.get("outcome") == "correct"
+                ]
+                undecided_decls = [
+                    {
+                        "name": d["name"],
+                        "kind": d["kind"],
+                        "statement_pass": d["statement_pass"],
+                        "kernel_pass": d["kernel_pass"],
+                        "note": d.get("note"),
+                    }
+                    for d in decls if d.get("outcome") == "not_decided"
+                ]
+                wrong_decls = [
+                    {
+                        "name": d["name"],
+                        "kind": d["kind"],
+                        "statement_pass": d["statement_pass"],
+                        "kernel_pass": d["kernel_pass"],
+                        "status": d.get("status"),
+                    }
+                    for d in decls if d.get("outcome") == "wrong"
+                ]
+                if not only_fully_verified and not correct_decls and decls:
+                    continue
 
-            mod_record = {
-                "origin": "dragoman-roundtrip",
-                "license": "CC-BY-4.0",
-                "project_commit": project_commit,
-                "module": mod,
-                "module_sha256": st["module_sha256"],
-                "account_sha256": acc_sha,
-                "rebuild_sha256": att["rebuild_sha256"],
-                "grader_revision": grader_rev,
-                "context_mode": context_mode,
-                "imported_account_hashes": att.get("imported_account_hashes") or {},
-                "models": {
-                    "informalizer": att.get("informalizer"),
-                    "informalizer_reported_id": att.get("informalizer_reported_id"),
-                    "reformalizer": att.get("reformalizer"),
-                    "reformalizer_reported_id": att.get("reformalizer_reported_id"),
-                },
-                "module_verified": bool(st["verified"]),
-                "counts": {
+                acc_sha = att["account_sha256"]
+                acc_md = self.get_text(acc_sha)
+                mslug = _model_slug(att.get("informalizer"))
+                rel_mod = mod.replace(".", os.sep)
+                rel_stem = rel_mod if export_idx == 0 else f"{rel_mod}--{mslug}"
+                md_path = os.path.join(out_dir, "modules", rel_stem + ".md")
+                meta_path = os.path.join(out_dir, "modules", rel_stem + ".json")
+                os.makedirs(os.path.dirname(md_path), exist_ok=True)
+                with tempfile.NamedTemporaryFile(dir=os.path.dirname(md_path), mode="w", encoding="utf-8", delete=False) as f:
+                    tmp_md = f.name
+                    f.write(acc_md)
+                    f.flush()
+                    os.fsync(f.fileno())
+                os.chmod(tmp_md, 0o644)
+                os.replace(tmp_md, md_path)
+
+                att_verified = bool(jrec.get("verified"))
+                mod_record = {
+                    "origin": "dragoman-roundtrip",
+                    "license": "CC-BY-4.0",
+                    "project_commit": project_commit,
+                    "module": mod,
+                    "module_sha256": st["module_sha256"],
+                    "account_sha256": acc_sha,
+                    "rebuild_sha256": att["rebuild_sha256"],
+                    "grader_revision": grader_rev,
+                    "context_mode": context_mode,
+                    "imported_account_hashes": att.get("imported_account_hashes") or {},
+                    "models": {
+                        "informalizer": att.get("informalizer"),
+                        "informalizer_reported_id": att.get("informalizer_reported_id"),
+                        "reformalizer": att.get("reformalizer"),
+                        "reformalizer_reported_id": att.get("reformalizer_reported_id"),
+                    },
+                    "module_verified": att_verified,
+                    "counts": {
+                        "verified": len(correct_decls),
+                        "total": len(decls),
+                        "undecided": len(undecided_decls),
+                        "wrong": len(wrong_decls),
+                    },
+                    "verified_declarations": correct_decls,
+                    "undecided_declarations": undecided_decls,
+                    "wrong_declarations": wrong_decls,
+                    "comparator_strict": jrec.get("comparator_strict"),
+                    "human_reviews": reviews_map.get(acc_sha, []),
+                }
+                _atomic_write_json(meta_path, mod_record)
+
+                exported_modules.append({
+                    "module": mod,
+                    "model": att.get("informalizer"),
+                    "model_slug": mslug,
+                    "account_path": "modules/" + rel_stem + ".md",
+                    "record_path": "modules/" + rel_stem + ".json",
+                    "account_sha256": acc_sha,
+                    "rebuild_sha256": att["rebuild_sha256"],
+                    "module_verified": att_verified,
                     "verified": len(correct_decls),
                     "total": len(decls),
                     "undecided": len(undecided_decls),
                     "wrong": len(wrong_decls),
-                },
-                "verified_declarations": correct_decls,
-                "undecided_declarations": undecided_decls,
-                "wrong_declarations": wrong_decls,
-                "comparator_strict": jrec.get("comparator_strict"),
-                "human_reviews": reviews_map.get(acc_sha, []),
-            }
-            _atomic_write_json(meta_path, mod_record)
-
-            exported_modules.append({
-                "module": mod,
-                "account_path": "modules/" + rel_mod + ".md",
-                "record_path": "modules/" + rel_mod + ".json",
-                "account_sha256": acc_sha,
-                "rebuild_sha256": att["rebuild_sha256"],
-                "module_verified": bool(st["verified"]),
-                "verified": len(correct_decls),
-                "total": len(decls),
-                "undecided": len(undecided_decls),
-                "wrong": len(wrong_decls),
-            })
-            tot_verified += len(correct_decls)
-            tot_decls += len(decls)
-            tot_undecided += len(undecided_decls)
-            tot_wrong += len(wrong_decls)
-            if st["verified"]:
-                fully_verified_mods += 1
+                })
+                if export_idx == 0:
+                    modules_exported += 1
+                    tot_verified += len(correct_decls)
+                    tot_decls += len(decls)
+                    tot_undecided += len(undecided_decls)
+                    tot_wrong += len(wrong_decls)
+                    if st["verified"]:
+                        fully_verified_mods += 1
+                export_idx += 1
 
         batch = {
             "origin": "dragoman-roundtrip",
@@ -528,7 +590,8 @@ class Store:
             "grader_settings": grader_settings,
             "context_mode": context_mode,
             "headline": {
-                "modules_exported": len(exported_modules),
+                "modules_exported": modules_exported,
+                "accounts_exported": len(exported_modules),
                 "modules_fully_verified": fully_verified_mods,
                 "declarations_verified": tot_verified,
                 "declarations_total": tot_decls,

@@ -345,6 +345,7 @@ def durable_write(path, record):
             tmp.unlink(missing_ok=True)
             raise
     try:
+        os.chmod(tmp, 0o644)
         os.replace(tmp, path)
         if os.name == "posix":
             fd = os.open(path.parent, os.O_RDONLY)

@@ -420,6 +420,8 @@ def cmd_desk(args):
     tc_dir, bin_dir = ensure_tools(proj.toolchain, args.work, elan_home=args.elan_home)
     if args.modules:
         raw_mods = list(args.modules)
+    elif getattr(args, "modules_file", None):
+        raw_mods = _read_modules_file(args.modules_file)
     elif args.focus:
         _, raw_mods = proj.resolve_focus(args.focus)
     else:
@@ -453,8 +455,12 @@ def cmd_desk(args):
     ledger_dir = os.path.join(st.root, "calls")
     os.makedirs(ledger_dir, exist_ok=True)
     client_obj = Client(models_cfg, Decimal(str(args.cap)), _Path(ledger_dir), template_hashes(), credentials=creds)
-    secret = os.environ.get(args.secret_env, "")
-    require(bool(secret), f"environment variable {args.secret_env} must hold the desk origin secret")
+    if getattr(args, "secret_file", None):
+        secret = _Path(args.secret_file).read_text(encoding="utf-8").strip()
+        require(bool(secret), f"secret file {args.secret_file} must hold the desk origin secret")
+    else:
+        secret = os.environ.get(args.secret_env, "").strip()
+        require(bool(secret), f"environment variable {args.secret_env} must hold the desk origin secret")
     dstate = desk.DeskState(
         project=proj, tc_dir=tc_dir, tools_dir=bin_dir, landrun=args.landrun, work_dir=args.work,
         prepared_map=prepared, ordered_modules=eval_mods, st=st, client_obj=client_obj,
@@ -612,10 +618,12 @@ def build_parser():
     p_desk.add_argument("--host", default="127.0.0.1")
     p_desk.add_argument("--port", type=int, default=8815)
     p_desk.add_argument("--secret-env", default="DESK_ORIGIN_SECRET")
+    p_desk.add_argument("--secret-file", help="Path to file containing the desk origin bearer secret")
     p_desk.add_argument("--package-slug", default="riemann-hypothesis")
     p_desk.add_argument("--packages-config", help="JSON file mapping extra package slugs to project/prepared/store/work paths")
     p_desk.add_argument("--prepared-dir", help="Pre-extracted inputs directory from 'dragoman prepare'")
     p_desk.add_argument("--modules", nargs="*")
+    p_desk.add_argument("--modules-file", help="Newline- or JSON-formatted module list file")
     p_desk.add_argument("--focus", nargs="*")
     p_desk.add_argument("--comparator")
     p_desk.add_argument("--models-config")
