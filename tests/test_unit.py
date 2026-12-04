@@ -1564,6 +1564,183 @@ class DeskWorkerTests(unittest.TestCase):
                 srv.shutdown()
                 srv.server_close()
 
+    def test_desk_global_active_lease_cap_and_ttl(self):
+        from dragoman import desk, store
+
+        with tempfile.TemporaryDirectory() as tmp:
+            proj_root = Path(tmp) / "proj"
+            proj_root.mkdir()
+            prep = {}
+            ordered = ["ModA", "ModB", "ModC"]
+            for m in ordered:
+                (proj_root / f"{m}.lean").write_text(f"theorem {m}_thm : True := trivial\n", encoding="utf-8")
+                in_dir = Path(tmp) / f"in_{m}"
+                in_dir.mkdir()
+                (in_dir / "declarations.txt").write_text(f"D1. {m}.thm (theorem)\n", encoding="utf-8")
+                (in_dir / "context.txt").write_text("", encoding="utf-8")
+                (in_dir / "source.txt").write_text(f"theorem {m}_thm : True := trivial\n", encoding="utf-8")
+                tpath = Path(tmp) / f"targets_{m}.json"
+                tpath.write_text(json.dumps({"targets": [{"name": f"{m}.thm", "kind": "theorem"}]}), encoding="utf-8")
+                prep[m] = {
+                    "module": m,
+                    "path": f"{m}.lean",
+                    "sha256": "a" * 64,
+                    "targets_count": 1,
+                    "targets_path": str(tpath),
+                    "inputs_dir": str(in_dir),
+                    "harness_build_dir": os.path.join(tmp, "hb"),
+                    "context_lean_path": os.path.join(tmp, f"ctx_{m}.lean"),
+                }
+
+            class DummyProj:
+                name = "riemann-hypothesis"
+                root = str(proj_root)
+                commit = "4" * 40
+                lean_version = "v4.33.1"
+                mathlib_rev = "0df444a360ea"
+
+            st = store.Store(os.path.join(tmp, "store"))
+            default_state = desk.DeskState(
+                project=DummyProj(), tc_dir=tmp, tools_dir=tmp, landrun=os.devnull, work_dir=tmp,
+                prepared_map=prep, ordered_modules=ordered, st=st, client_obj=None,
+                reformalizer="deepseek/deepseek-v4.1-flash-1017", origin_secret="sec",
+            )
+            self.assertEqual(default_state.max_global_active_leases, 32)
+            self.assertEqual(default_state.lease_ttl_seconds, 1800)
+
+            capped = desk.DeskState(
+                project=DummyProj(), tc_dir=tmp, tools_dir=tmp, landrun=os.devnull, work_dir=tmp,
+                prepared_map=prep, ordered_modules=ordered, st=st, client_obj=None,
+                reformalizer="deepseek/deepseek-v4.1-flash-1017", origin_secret="sec",
+                max_active_per_ip=4, max_global_active_leases=2,
+            )
+            c1, l1 = capped.lease_next(ip_hash="ip1", package="riemann-hypothesis", informalizer_model="model-a")
+            c2, l2 = capped.lease_next(ip_hash="ip2", package="riemann-hypothesis", informalizer_model="model-a")
+            self.assertEqual((c1, c2), (200, 200))
+            self.assertNotEqual(l1["module"], l2["module"])
+
+            # Distinct third IP hits global active lease cap -> 429 even though per-IP count is 0 and ModC is free
+            c3, err3 = capped.lease_next(ip_hash="ip3", package="riemann-hypothesis", informalizer_model="model-a")
+            self.assertEqual(c3, 429)
+            self.assertIn("global active lease capacity", err3["error"])
+
+            # Expiring one lease frees capacity on the next lease_next prune
+            capped.leases[l1["lease_id"]]["expires_at"] = 0.0
+            c4, l4 = capped.lease_next(ip_hash="ip3", package="riemann-hypothesis", informalizer_model="model-a")
+            self.assertEqual(c4, 200)
+            self.assertEqual(l4["module"], l1["module"])
+
+    def test_desk_source_overlap_ratio_blocks_interleaved_copy_and_admits_prose(self):
+        from dragoman import desk, store
+
+        src_lines = [
+            "theorem sum_comm_assoc (a b c d e f g h : Nat) :",
+            "    a + b + c + d + e + f + g + h = h + g + f + e + d + c + b + a := by",
+            "  have h1 : a + b + c + d = d + c + b + a := by omega",
+            "  have h2 : e + f + g + h = h + g + f + e := by omega",
+            "  omega",
+        ]
+        orig_src = "\n".join(src_lines) + "\n"
+        self.assertGreaterEqual(len(metrics.lean_tokens(orig_src)), 20)
+
+        # Interleaved copy attack: insert a marker token every 8 source tokens so longest_copied_run <= 12
+        src_toks = metrics.lean_tokens(orig_src)
+        interleaved_chunks = []
+        for idx in range(0, len(src_toks), 8):
+            interleaved_chunks.append(" ".join(src_toks[idx:idx + 8]))
+        attack_md = (
+            "# Setting\n\nSection D1 proves `ModA.sum_comm_assoc` as follows: "
+            + " note ".join(interleaved_chunks)
+            + "\n"
+        )
+        gate_attack = metrics.account_gate(attack_md, orig_src, pipeline.COPY_LIMIT)
+        self.assertTrue(gate_attack["admissible"])
+        self.assertLessEqual(gate_attack["longest_copied_run"], pipeline.COPY_LIMIT)
+        self.assertGreater(desk._source_overlap_ratio(attack_md, orig_src), 0.35)
+
+        honest_md = (
+            "# Setting\n\n"
+            "We consider eight natural numbers $a, b, c, d, e, f, g, h \\in \\mathbb{N}$ "
+            "and establish the complete reversal identity for their iterated sum in `ModA.sum_comm_assoc`. "
+            "First, by repeated application of associativity and commutativity of addition on $\\mathbb{N}$, "
+            "the prefix sum of the first four summands equals its reversal. "
+            "Second, the exact same reasoning applies to the suffix sum of the remaining four summands. "
+            "Combining these two intermediate equalities and commuting the outer pair of four-term blocks "
+            "yields the full eight-term reversal identity.\n"
+        )
+        self.assertGreaterEqual(len(metrics.account_tokens(honest_md)), 40)
+        self.assertTrue(metrics.account_gate(honest_md, orig_src, pipeline.COPY_LIMIT)["admissible"])
+        self.assertLess(desk._source_overlap_ratio(honest_md, orig_src), 0.10)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            proj_root = Path(tmp) / "proj"
+            proj_root.mkdir()
+            (proj_root / "ModA.lean").write_text(orig_src, encoding="utf-8")
+            in_dir = Path(tmp) / "in_ModA"
+            in_dir.mkdir()
+            (in_dir / "declarations.txt").write_text("D1. ModA.sum_comm_assoc (theorem)\n", encoding="utf-8")
+            (in_dir / "context.txt").write_text("", encoding="utf-8")
+            (in_dir / "source.txt").write_text(orig_src, encoding="utf-8")
+            tpath = Path(tmp) / "targets_ModA.json"
+            tpath.write_text(
+                json.dumps({"targets": [{"name": "ModA.sum_comm_assoc", "kind": "theorem"}]}),
+                encoding="utf-8",
+            )
+
+            class DummyProj:
+                name = "riemann-hypothesis"
+                root = str(proj_root)
+                commit = "4" * 40
+                lean_version = "v4.33.1"
+                mathlib_rev = "0df444a360ea"
+
+            st = store.Store(os.path.join(tmp, "store"))
+            prep = {
+                "ModA": {
+                    "module": "ModA",
+                    "path": "ModA.lean",
+                    "sha256": "a" * 64,
+                    "targets_count": 1,
+                    "targets_path": str(tpath),
+                    "inputs_dir": str(in_dir),
+                    "harness_build_dir": os.path.join(tmp, "hb"),
+                    "context_lean_path": os.path.join(tmp, "ctx.lean"),
+                }
+            }
+            dstate = desk.DeskState(
+                project=DummyProj(), tc_dir=tmp, tools_dir=tmp, landrun=os.devnull, work_dir=tmp,
+                prepared_map=prep, ordered_modules=["ModA"], st=st, client_obj=None,
+                reformalizer="deepseek/deepseek-v4.1-flash-1017", origin_secret="sec",
+                min_account_bytes=40,
+            )
+            c_l, lease = dstate.lease_next(
+                ip_hash="ip1", package="riemann-hypothesis", informalizer_model="claude-sonnet-5-5"
+            )
+            self.assertEqual(c_l, 200)
+
+            c_att, err_att = dstate.prescreen_and_enqueue({
+                "lease_id": lease["lease_id"],
+                "ip_hash": "ip1",
+                "package": "riemann-hypothesis",
+                "module": "ModA",
+                "informalizer_model": "claude-sonnet-5-5",
+                "account_markdown": attack_md,
+            })
+            self.assertEqual(c_att, 400)
+            self.assertIn("n-gram overlap", err_att["error"])
+
+            # Lease was not consumed by 400 rejection, so honest English+LaTeX prose succeeds
+            c_ok, sub_ok = dstate.prescreen_and_enqueue({
+                "lease_id": lease["lease_id"],
+                "ip_hash": "ip1",
+                "package": "riemann-hypothesis",
+                "module": "ModA",
+                "informalizer_model": "claude-sonnet-5-5",
+                "account_markdown": honest_md,
+            })
+            self.assertEqual(c_ok, 202)
+            self.assertEqual(sub_ok["status"], "queued")
+
 
 if __name__ == "__main__":
     unittest.main()

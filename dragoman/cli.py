@@ -614,7 +614,7 @@ def build_parser():
     p_desk.add_argument("--store", required=True)
     p_desk.add_argument("--landrun", required=True)
     p_desk.add_argument("--reformalizer", default="deepseek/deepseek-v4.1-flash-1017")
-    p_desk.add_argument("--cap", required=True, help="Hard daily USD spend cap")
+    p_desk.add_argument("--cap", required=True, help="Hard cumulative USD spend cap")
     p_desk.add_argument("--host", default="127.0.0.1")
     p_desk.add_argument("--port", type=int, default=8815)
     p_desk.add_argument("--secret-env", default="DESK_ORIGIN_SECRET")

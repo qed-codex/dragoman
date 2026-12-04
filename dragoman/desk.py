@@ -31,6 +31,22 @@ def _model_key(informalizer_model: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
 
 
+def _source_overlap_ratio(account_md: str, source_txt: str, n: int = 4) -> float:
+    """Fraction of normalized account n-grams appearing verbatim in Lean source."""
+    max_ratio = 0.0
+    for invisible in ("", " "):
+        acc_tokens = metrics.account_tokens(metrics.gate_normal(account_md, invisible))
+        src_tokens = metrics.lean_tokens(metrics.gate_normal(source_txt, invisible))
+        if len(acc_tokens) < 40 or len(src_tokens) < 20 or len(acc_tokens) < n or len(src_tokens) < n:
+            continue
+        src_ngrams = {tuple(src_tokens[i:i + n]) for i in range(len(src_tokens) - n + 1)}
+        acc_ngrams = [tuple(acc_tokens[i:i + n]) for i in range(len(acc_tokens) - n + 1)]
+        if acc_ngrams:
+            hits = sum(1 for g in acc_ngrams if g in src_ngrams)
+            max_ratio = max(max_ratio, hits / len(acc_ngrams))
+    return max_ratio
+
+
 def load_prepared_dir(project, prep_root, work_dir, modules=None):
     """Load pre-extracted module targets, context packs, and harness metadata from disk."""
     prep_root = os.path.abspath(prep_root)
@@ -98,9 +114,9 @@ class DeskState:
     def __init__(self, *, project, tc_dir, tools_dir, landrun, work_dir, prepared_map,
                  ordered_modules, st, client_obj, reformalizer, origin_secret,
                  comparator_dir=None, expected_package=None, extra_packages=None,
-                 max_active_per_ip=4, max_attempts_per_module=3,
+                 max_active_per_ip=4, max_global_active_leases=32, max_attempts_per_module=3,
                  max_verified_models_per_module=3, strike_limit=3, cooldown_seconds=86400,
-                 lease_ttl_seconds=3600, max_queue=32, min_account_bytes=500,
+                 lease_ttl_seconds=1800, max_queue=32, min_account_bytes=500,
                  max_account_bytes=131072):
         self.project = project
         self.tc_dir = tc_dir
@@ -116,6 +132,7 @@ class DeskState:
         self.comparator_dir = comparator_dir
         self.expected_package = expected_package or getattr(project, "name", None)
         self.max_active_per_ip = max_active_per_ip
+        self.max_global_active_leases = max_global_active_leases
         self.max_attempts_per_module = max_attempts_per_module
         self.max_verified_models_per_module = max_verified_models_per_module
         self.strike_limit = strike_limit
@@ -293,8 +310,10 @@ class DeskState:
             ok, reason = self.check_ip_allowed_locked(ip_hash, now)
             if not ok:
                 return 429, {"error": reason}
+            if len(self.leases) >= self.max_global_active_leases:
+                return 429, {"error": "Desk is at global active lease capacity; try again shortly."}
             if not self._has_budget_headroom_locked(extra_jobs=1):
-                return 503, {"error": "Daily desk verification budget cap has been reached."}
+                return 503, {"error": "Desk verification budget cap has been reached."}
 
             leased_mods = {(r.get("package", self.expected_package), r["module"]) for r in self.leases.values()}
             in_flight_mods = {
@@ -486,6 +505,14 @@ class DeskState:
         gate_res = metrics.account_gate(markdown, orig_src, pipeline.COPY_LIMIT)
         if not gate_res["admissible"]:
             return 400, {"error": f"Account rejected by anti-copy gate: {gate_res['reason']}"}
+        overlap = _source_overlap_ratio(markdown, orig_src)
+        if overlap > 0.35:
+            return 400, {
+                "error": (
+                    f"Account rejected by anti-copy gate: excessive n-gram overlap "
+                    f"with Lean source ({overlap:.2%} > 35%)."
+                )
+            }
 
         acc_sha = grade.sha256_bytes(md_bytes)
         with self.lock:
@@ -507,7 +534,7 @@ class DeskState:
             if acc_sha in self.seen_accounts:
                 return 409, {"error": "Identical account text has already been submitted."}
             if not self._has_budget_headroom_locked(extra_jobs=1):
-                return 503, {"error": "Daily desk verification budget cap has been reached."}
+                return 503, {"error": "Desk verification budget cap has been reached."}
 
             submission_id = str(uuid.uuid4())
             job = {
@@ -726,7 +753,7 @@ class DeskState:
                     "rebuild_sha256": rsha,
                 }
         except ValueError as exc:
-            msg = "Daily desk verification budget cap has been reached." if "cap" in str(exc).lower() else "Invalid verification request."
+            msg = "Desk verification budget cap has been reached." if "cap" in str(exc).lower() else "Invalid verification request."
             with self.lock:
                 self.submissions[sid] = {"status": "failed", "package": pkg, "module": mod, "ip_hash": ip_hash, "error": msg}
         except Exception:
